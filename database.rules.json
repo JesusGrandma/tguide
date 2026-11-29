@@ -1,0 +1,16 @@
+{
+  "rules": {
+    "worlds": {
+      "$world": {
+        ".read": "$world.matches(/^[a-z0-9-]{4,32}$/)",
+        ".write": "$world.matches(/^[a-z0-9-]{4,32}$/)",
+        "$guide": {
+          ".validate": "$guide === 'vanilla' || $guide === 'calamity'",
+          "$boss": {
+            ".validate": "$boss.matches(/^[0-9]{1,2}$/) && newData.isBoolean()"
+          }
+        }
+      }
+    }
+  }
+}

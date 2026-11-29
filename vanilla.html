@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terraria Progression Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a game companion you keep open beside Terraria
+   IDEA a world cross-section, the way a Terraria map reads: sky, surface, caverns, underworld
+   PICTURE the world sliced open with every boss pinned where you fight it, numbered in order
+   COLOUR sky blue, grass green, dirt brown, lava orange; Hallow pink for Hardmode, lunar violet for endgame
+   TYPE Pixelify Sans for headings + Nunito Sans text
+   LAYOUT title and tracker on top, cross-section full width, then stage bands; one column on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121410);--ink:light-dark(#1c1a16,#ecebe4);--mute:light-dark(#5b574e,#a9a69b);--line:light-dark(#e3dfd4,#2d2f28);--card:light-dark(#ffffff,#1a1c17);--sky:#5aa9e6;--grass:#3f9b3a;--dirt:#6b4226;--lava:#ff6b1a;--hallow:#d94fa8;--lunar:#6c4fd9;--pre:light-dark(#e8f4e2,#17241a);--hm:light-dark(#fbe8f3,#2a1624);--post:light-dark(#ece8fb,#1b1830);--ev:light-dark(#fdf0e2,#2a1e12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Pixelify Sans","Nunito Sans",sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:6px}
+h3{font-size:20px}
+p{margin:.4em 0}
+a{color:inherit}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:linear-gradient(#3d8fd6,#7cc1f2);color:#0c1b2a}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end}
+.top p{font-size:17px;max-width:60ch}
+.tracker{background:rgba(255,255,255,.82);border-radius:14px;padding:16px 18px;color:#1c1a16}
+.tracker b{font-size:28px;font-family:"Pixelify Sans",sans-serif}
+.bar{height:14px;border-radius:7px;background:#d9e6d3;overflow:hidden;margin:8px 0 12px}
+.bar i{display:block;height:100%;background:var(--grass);width:0;transition:width .4s}
+.ctl{display:flex;flex-wrap:wrap;gap:8px}
+.ctl button,.cls button{font:700 15px "Nunito Sans",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--dirt);background:#fff;color:#3a2414;cursor:pointer}
+.ctl button[aria-pressed=true],.cls button[aria-pressed=true]{background:var(--dirt);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--lava);outline-offset:2px}
+.map{position:relative;height:clamp(300px,42vw,480px);background:#0b1030}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map svg text{font:700 13px "Nunito Sans",sans-serif;paint-order:stroke;stroke:rgba(0,0,0,.55);stroke-width:3px;fill:#fff}
+.map svg .n{font:700 12px "Nunito Sans",sans-serif;stroke:none;fill:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);padding:10px max(5vw,16px);border-bottom:1px solid var(--line)}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--c)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);overflow-x:auto}
+nav a{flex:none;text-decoration:none;font-weight:700;padding:10px 14px;border-radius:20px}
+nav a:hover{background:var(--line)}
+.pre{background:var(--pre)}.hm{background:var(--hm)}.post{background:var(--post)}.ev{background:var(--ev)}
+.lead{color:var(--mute);max-width:70ch;margin-bottom:18px}
+.boss{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.boss.done{opacity:.55}
+.boss.done h3{text-decoration:line-through}
+.chk{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;font:700 18px "Pixelify Sans",sans-serif;color:#fff;cursor:pointer;border:0}
+.boss .hd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.tag{font-size:13px;font-weight:800;padding:2px 10px;border-radius:12px;background:var(--line);color:var(--ink)}
+.tag.o{background:#ffe2b8;color:#6b3a00}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:6px 20px;margin-top:8px;font-size:15px}
+.facts div b{display:block;font-size:13px;color:var(--mute)}
+.wide{grid-column:1/-1}
+.how{margin:6px 0 0;padding:8px 12px 8px 26px;background:var(--line);border-radius:10px;font-size:14px}
+.how li{margin:2px 0}
+.how b{display:inline;font-size:14px;color:var(--ink)}
+#q{font:16px "Nunito Sans",sans-serif;width:min(100%,420px);min-height:44px;padding:0 14px;border:2px solid var(--dirt);border-radius:22px;margin:6px 0 14px;background:var(--card);color:var(--ink)}
+.tip{margin-top:8px;font-size:15px;border-left:3px solid var(--lava);padding-left:10px}
+.cls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.tbl{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--mute)}
+td:first-child{font-weight:800;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26em),1fr));gap:12px}
+.ecard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.ecard p{font-size:15px}
+.zen{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:8px;margin-top:12px}
+.zen div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px}
+.zen b{display:block}
+footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+.world{margin-top:12px}
+.world label{display:block;font-weight:800;font-size:14px}
+.wrow{display:flex;gap:8px;margin:4px 0}
+.wrow input{flex:1;font:16px "Nunito Sans",sans-serif;min-height:44px;padding:0 12px;border:2px solid var(--dirt);border-radius:22px;background:#fff;color:#1c1a16}
+.wrow button{font:700 15px "Nunito Sans",sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:0;background:var(--grass);color:#fff;cursor:pointer}
+.world small{display:block;font-size:13px;color:#3a3a3a}
+.home{color:#0c1b2a;font-weight:800}
+@media(max-width:760px){.top .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 10px}.stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute);font-weight:700}td:first-child{white-space:normal}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <div>
+      <p style="margin:0 0 8px"><a class="home" href="index.html">← All guides</a></p>
+      <h1>Terraria progression guide</h1>
+      <p>Every boss in the order to fight it, all the optional bosses and events, and the best gear for each class at every stage. Each boss shows the gear to have for your class and the NPCs it unlocks. Pick your class, then tap a boss's number to mark it beaten.</p>
+    </div>
+    <div class="tracker">
+      <div><b id="cnt">0</b> of <span id="tot">0</span> bosses beaten</div>
+      <div class="bar"><i id="fill"></i></div>
+      <div class="world">
+        <label for="wc">World code (share it with your brother)</label>
+        <div class="wrow"><input id="wc" type="text" placeholder="e.g. dimension-of-hate" autocomplete="off" spellcheck="false"><button id="wj">Join</button></div>
+        <small id="ws">Not synced: progress is saved on this device only.</small>
+      </div>
+      <div class="ctl" role="group" aria-label="Filter bosses">
+        <button id="f-all" aria-pressed="true">All bosses</button>
+        <button id="f-req" aria-pressed="false">Required only</button>
+        <button id="f-opt" aria-pressed="false">Optional only</button>
+      </div>
+      <div class="cls" role="group" aria-label="Your class" style="margin:10px 0 0">
+        <button data-c="melee" aria-pressed="true">Melee</button>
+        <button data-c="ranged" aria-pressed="false">Ranged</button>
+        <button data-c="magic" aria-pressed="false">Magic</button>
+        <button data-c="summon" aria-pressed="false">Summoner</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="map" aria-label="World cross-section with each boss placed where you fight it"><svg id="map"></svg></div>
+<div class="legend"><span style="--c:var(--grass)">Pre-Hardmode</span><span style="--c:var(--hallow)">Hardmode</span><span style="--c:var(--lunar)">Endgame</span><span>Numbers match the order below. Hollow rings are optional.</span></div>
+
+<nav><div class="scroll"><a href="#pre">Pre-Hardmode</a><a href="#hm">Hardmode</a><a href="#post">Endgame</a><a href="#items">Item finder</a><a href="#npcs">NPCs</a><a href="#events">Events</a><a href="#gear">Best gear</a><a href="#zenith">Zenith</a><a href="#tips">Tips</a></div></nav>
+
+<section class="band pre" id="pre"><div class="wrap">
+  <h2>Pre-Hardmode: 7 bosses</h2>
+  <p class="lead">Only Eye of Cthulhu, your evil boss, Skeletron and Wall of Flesh are needed to move forward. The others drop useful gear, so fight them when you're ready.</p>
+  <div id="list-pre"></div>
+</div></section>
+
+<section class="band hm" id="hm"><div class="wrap">
+  <h2>Hardmode: 9 bosses</h2>
+  <p class="lead">Beating the Wall of Flesh starts Hardmode. First, smash Demon or Crimson Altars with the Pwnhammer to spawn the new ores. Get wings before the mechanical bosses.</p>
+  <div id="list-hm"></div>
+</div></section>
+
+<section class="band post" id="post"><div class="wrap">
+  <h2>Endgame: Lunar Events and Moon Lord</h2>
+  <p class="lead">Beating the Lunatic Cultist spawns four Celestial Pillars. Kill the pillars and Moon Lord arrives 1 minute later. His drops make the final tier of gear.</p>
+  <div id="list-post"></div>
+</div></section>
+
+<section class="band" id="items"><div class="wrap">
+  <h2>Where to get every item</h2>
+  <p class="lead">Every weapon, armor set and accessory this guide mentions, with how to get it. Type to search.</p>
+  <label for="q" style="display:block;font-weight:700">Search items</label>
+  <input id="q" type="search" placeholder="e.g. Wand of Sparking" autocomplete="off">
+  <div class="tbl"><table class="stack"><thead><tr><th>Item</th><th>How to get it</th></tr></thead><tbody id="item-body"></tbody></table></div>
+</div></section>
+
+<section class="band" id="npcs"><div class="wrap">
+  <h2>NPC progression</h2>
+  <p class="lead">NPCs need an empty house: walls, a door, a light, a table and a chair. Build a row of small rooms early and NPCs move in as you meet each condition.</p>
+  <div class="tbl"><table class="stack"><thead><tr><th>When</th><th>NPC</th><th>How they move in</th><th>Why you want them</th></tr></thead><tbody id="npc-body"></tbody></table></div>
+</div></section>
+
+<section class="band ev" id="events"><div class="wrap">
+  <h2>Events and mini-bosses</h2>
+  <p class="lead">All of these are optional, but many drop gear you can't get anywhere else. Most can be triggered with a summon item once you're strong enough.</p>
+  <div class="grid2" id="events-list"></div>
+</div></section>
+
+<section class="band" id="gear"><div class="wrap">
+  <h2>Best gear by stage</h2>
+  <p class="lead">Pick your class. Each row is what to aim for before you move to the next stage. You don't need every item listed. One good weapon plus the matching armor is enough.</p>
+  <div class="cls" role="group" aria-label="Choose class">
+    <button data-c="melee" aria-pressed="true">Melee</button>
+    <button data-c="ranged" aria-pressed="false">Ranged</button>
+    <button data-c="magic" aria-pressed="false">Magic</button>
+    <button data-c="summon" aria-pressed="false">Summoner</button>
+  </div>
+  <div class="tbl"><table class="stack"><thead><tr><th>Stage</th><th>Armor</th><th>Weapons</th><th>Key accessories</th></tr></thead><tbody id="gear-body"></tbody></table></div>
+  <details style="margin-top:14px"><summary style="cursor:pointer;font-weight:800;min-height:44px">How to get this class's gear</summary><div id="gear-how"></div></details>
+  <h3 style="margin-top:28px">Accessories every class wants</h3>
+  <div class="zen" id="acc"></div>
+</div></section>
+
+<section class="band post" id="zenith"><div class="wrap">
+  <h2>Zenith: the best weapon in the game</h2>
+  <p class="lead">A melee sword crafted after Moon Lord at an Ancient Manipulator. It takes 10 swords collected across the whole game, so keep these when you find them.</p>
+  <div class="zen" id="zen"></div>
+</div></section>
+
+<section class="band" id="tips"><div class="wrap">
+  <h2>Tips for new players</h2>
+  <div class="grid2">
+    <div class="ecard"><h3>Before every boss</h3><p>Build a long arena of platforms with a Campfire and Heart Lantern. Drink Ironskin, Regeneration, Swiftness and Endurance potions, and eat food for Well Fed. Put a bed nearby so you respawn close.</p></div>
+    <div class="ecard"><h3>Get NPCs moving in</h3><p>Build simple houses early. The Nurse heals you, the Goblin Tinkerer reforges gear (aim for Warding or Menacing on accessories) and the Arms Dealer sells guns.</p></div>
+    <div class="ecard"><h3>Mobility first</h3><p>Hermes Boots, Cloud in a Bottle and a grappling hook come before defense. In Hardmode, wings come before everything.</p></div>
+    <div class="ecard"><h3>Control the spread</h3><p>When Hardmode starts, the Hallow and your evil biome begin spreading. Dig 3-block-wide gaps around your base and the Jungle, or buy the Clentaminator from the Steampunker later.</p></div>
+  </div>
+</div></section>
+
+<footer>Covers Terraria 1.4.5 "Bigger &amp; Boulder" (January 2026). The boss lineup is the same as 1.4.4. Exact recipes and drop rates: <a href="https://terraria.wiki.gg/">terraria.wiki.gg</a>. Your progress is saved in this browser only.</footer>
+
+<script>
+{
+const B=[
+{s:"pre",n:"King Slime",o:1,x:.44,y:.29,sum:"Slime Crown (gel + gold or platinum crown) on the surface, or appears during Slime Rain",drops:"Slimy Saddle mount, Ninja armor pieces, Solidifier; Royal Gel in Expert",tip:"Easy first fight. Stand on a platform and attack as it jumps under you."},
+{s:"pre",n:"Eye of Cthulhu",o:0,x:.5,y:.26,sum:"Suspicious Looking Eye (6 Lenses) at night",drops:"Demonite or Crimtane ore; Shield of Cthulhu (a dash) in Expert",tip:"Make a long skybridge. It dashes harder at half health, so keep moving sideways."},
+{s:"pre",n:"Eater of Worlds or Brain of Cthulhu",o:0,x:.62,y:.4,sum:"Worm Food or Bloody Spine in your evil biome, or break 3 Shadow Orbs or Crimson Hearts",drops:"Shadow Scale or Tissue Sample for Shadow or Crimson armor and Night's Edge parts",tip:"Eater: piercing weapons like Vilethorn or grenades. Brain: watch for the real one among the copies."},
+{s:"pre",n:"Queen Bee",o:1,x:.85,y:.42,sum:"Abeemination, or break the larva in an underground Jungle hive",drops:"Bee Keeper sword, Bee Gun, Bee Wax for Bee armor, Hive Wand; Hive Pack in Expert",tip:"A great early summoner and melee upgrade. Clear room in the hive before you start."},
+{s:"pre",n:"Skeletron",o:0,x:.14,y:.27,sum:"Talk to the Old Man at the Dungeon entrance at night",drops:"Opens the Dungeon, frees the Clothier, Book of Skulls; Bone Glove in Expert",tip:"Kill the hands first if your damage is low. Never fight it during the day."},
+{s:"pre",n:"Deerclops",o:1,x:.28,y:.27,sum:"Deer Thing in the Snow biome",drops:"Lucy the Axe, Pew-matic Horn, Weather Pain, Houndius Shootius; Bone Helm in Expert",tip:"Jump over its ice spikes. Stay out of its shadow hands."},
+{s:"pre",n:"Wall of Flesh",o:0,x:.5,y:.9,sum:"Throw a Guide Voodoo Doll into lava in the Underworld (or let the Guide die there)",drops:"Class emblem, Pwnhammer, Breaker Blade or Clockwork Assault Rifle or Laser Rifle or Firecracker; Demon Heart in Expert",tip:"Build a flat hellbridge 1000+ blocks long first. Beating it starts Hardmode, and that can't be undone."},
+{s:"hm",n:"Queen Slime",o:1,x:.37,y:.36,sum:"Gelatin Crystal in the underground Hallow",drops:"Blade Staff (great summon), Gelatinous Pillion mount; Volatile Gelatin in Expert",tip:"A good first Hardmode warm-up. It's fast, so wings help."},
+{s:"hm",n:"The Destroyer",o:0,x:.52,y:.18,sum:"Mechanical Worm at night",drops:"Hallowed Bars, Souls of Might",tip:"Usually the easiest mechanical boss. Piercing weapons like Daedalus Stormbow tear it up."},
+{s:"hm",n:"The Twins",o:0,x:.56,y:.14,sum:"Mechanical Eye at night",drops:"Hallowed Bars, Souls of Sight",tip:"Focus on Spazmatism (green) first. Its flames hurt most at close range."},
+{s:"hm",n:"Skeletron Prime",o:0,x:.6,y:.18,sum:"Mechanical Skull at night",drops:"Hallowed Bars, Souls of Fright",tip:"Usually the hardest of the three. Kill the arms, especially the saw and the laser."},
+{s:"hm",n:"Plantera",o:0,x:.87,y:.66,sum:"Break a pink Plantera's Bulb in the underground Jungle (appears after all three mechanical bosses)",drops:"Temple Key, Grenade Launcher, Seedler, Venus Magnum, Leaf Blower and more; Spore Sac in Expert",tip:"Clear a big open box in the Jungle mud first. It enrages if you leave the Jungle."},
+{s:"hm",n:"Golem",o:0,x:.78,y:.7,sum:"Lihzahrd Power Cell at the altar inside the Jungle Temple",drops:"Picksaw, Stynger, Possessed Hatchet, Heat Ray, Staff of Earth, Sun Stone, Beetle Husk; Shiny Stone in Expert",tip:"Fight inside the temple. Platforms help against its jumps."},
+{s:"hm",n:"Duke Fishron",o:1,x:.965,y:.3,sum:"Fish in the Ocean with a Truffle Worm as bait",drops:"Fishron Wings, Tsunami, Flairon, Razorblade Typhoon, Bubble Gun, Tempest Staff",tip:"Fight over the ocean, never away from it, or it enrages. One of the best loot tables in the game."},
+{s:"hm",n:"Empress of Light",o:1,x:.33,y:.24,sum:"Kill a Prismatic Lacewing in the surface Hallow at night",drops:"Kaleidoscope whip, Nightglow, Starlight, Empress Wings; Terraprisma only if killed in daytime",tip:"At night it's hard. In daytime it one-shots you. Come back for the Terraprisma late."},
+{s:"post",n:"Lunatic Cultist",o:0,x:.17,y:.25,sum:"Kill the cultists at the Dungeon entrance (after Golem)",drops:"Ancient Manipulator, starts the Lunar Events",tip:"Spot the real Cultist among the clones to cancel its attack."},
+{s:"post",n:"Celestial Pillars",o:0,x:.5,y:.08,sum:"Four pillars (Solar, Vortex, Nebula, Stardust) appear after the Cultist dies",drops:"Fragments for the endgame armor and weapons of each class",tip:"Kill 100 enemies near each pillar (150 in Expert) to drop its shield, then break it."},
+{s:"post",n:"Moon Lord",o:0,x:.5,y:.04,sum:"Arrives 1 minute after all four pillars fall, or use a Celestial Sigil",drops:"Luminite, Meowmere, Star Wrath, Terrarian, Last Prism, Lunar Flare, Celebration Mk2, Rainbow Crystal Staff, Portal Gun; Gravity Globe in Expert",tip:"Build a wide arena of platforms with no walls in the way. Kill the hands first, then the head, then the core."}
+];
+const GB=[
+["Copper or tin broadsword, Wood armor","Wooden Bow with Flaming Arrows","Wand of Sparking","Finch Staff"],
+["Gold or platinum broadsword and armor, Enchanted Boomerang","Gold or platinum bow, Minishark","Gem staff, Wand of Sparking","Flinx Staff, Finch Staff"],
+["Enchanted Sword or Starfury, gold or platinum armor","Minishark, Demon Bow with Jester's Arrows","Vilethorn, gem staff","Flinx Staff, Vampire Frog Staff"],
+["Light's Bane, Shadow armor","Minishark with Silver Bullets","Space Gun, Meteor armor","Vampire Frog Staff, Leather Whip"],
+["Bee Keeper or Light's Bane, Shadow armor","Bee's Knees, Fossil armor","Space Gun, Meteor armor","Hornet Staff, Bee armor"],
+["Bee Keeper, Shadow armor","Bee's Knees, Necro armor","Water Bolt, Meteor armor","Hornet Staff, Bee armor"],
+["Night's Edge or Volcano, Sunfury, Molten armor","Molten Fury with Hellfire Arrows, Phoenix Blaster, Necro armor","Demon Scythe, Flower of Fire, Water Bolt, Jungle armor","Imp Staff, Obsidian armor"],
+["Mythril or Orichalcum sword and armor","Clockwork Assault Rifle, Mythril or Orichalcum armor","Crystal Storm, Mythril or Orichalcum armor","Spider Staff, Spider armor"],
+["Adamantite or Titanium sword and armor","Daedalus Stormbow with Holy Arrows","Cursed Flames or Crystal Storm, Adamantite or Titanium armor","Blade Staff, Spider armor"],
+["Adamantite or Titanium sword and armor","Daedalus Stormbow or Clockwork Assault Rifle","Golden Shower or Cursed Flames","Sanguine Staff, Firecracker, Spider armor"],
+["Excalibur, Hallowed armor","Megashark with Crystal Bullets, Hallowed armor","Golden Shower, Hallowed armor","Optic Staff, Hallowed armor"],
+["True Excalibur or True Night's Edge, Chlorophyte armor","Megashark with Chlorophyte Bullets, Chlorophyte armor","Golden Shower or Crystal Storm, Chlorophyte armor","Optic Staff, Hallowed armor"],
+["Seedler or Flower Pow, Turtle armor","Venus Magnum, Shroomite armor","Leaf Blower or Nettle Burst, Spectre armor","Pygmy Staff, Hallowed armor"],
+["Terra Blade or Possessed Hatchet, Beetle armor","Stynger or Chain Gun, Shroomite armor","Heat Ray or Bat Scepter, Spectre armor","Raven Staff, Spooky armor"],
+["Terra Blade, Flairon, Beetle armor","Tsunami or Chain Gun, Shroomite armor","Razorblade Typhoon, Spectre armor","Xeno Staff or Tempest Staff, Spooky armor"],
+["Terra Blade, Influx Waver, Beetle armor","Tsunami, Chain Gun, Shroomite armor","Razorblade Typhoon, Bubble Gun, Spectre armor","Deadly Sphere Staff, Xeno Staff, Spooky armor"],
+["Same as Cultist. Collect Solar Fragments","Same as Cultist. Collect Vortex Fragments","Same as Cultist. Collect Nebula Fragments","Same as Cultist. Collect Stardust Fragments"],
+["Solar Eruption or Daybreak, Beetle armor","Phantasm or Vortex Beater, Shroomite armor","Nebula Arcanum or Nebula Blaze, Spectre armor","Stardust Dragon Staff or Stardust Cell Staff, Spooky armor"]
+];
+const NB=[
+"Nothing new. Fight it whenever",
+"Dryad moves in (after your first big boss)",
+"Tavernkeep appears on the surface. Dryad too if this is your first boss",
+"Witch Doctor moves in",
+"Clothier and Dungeon access. Find the Mechanic tied up in the Dungeon",
+"Nothing new",
+"Hardmode: Wizard, Truffle, Tax Collector and Pirate become possible",
+"Nothing new",
+"Steampunker (after any mechanical boss)",
+"Steampunker (after any mechanical boss)",
+"Steampunker (after any mechanical boss). All 3 opens Plantera and Chlorophyte",
+"Cyborg moves in. Witch Doctor and others sell more",
+"Martian Probes start appearing. Lunatic Cultists appear at the Dungeon",
+"Nothing new. Great gear",
+"Nothing new. Great gear",
+"Starts the Lunar Events",
+"Fragments for endgame gear",
+"Endgame crafting with Luminite"
+];
+const CN={melee:0,ranged:1,magic:2,summon:3},CL={melee:"Melee",ranged:"Ranged",magic:"Magic",summon:"Summoner"};
+const NPC=[
+["Start","Guide","Always there","Shows recipes for any item you give him"],
+["Start","Merchant","Carry 50 silver","Sells Piggy Bank, torches, Mining Helmet"],
+["Start","Nurse","Merchant moved in, over 100 max health","Heals you between boss attempts"],
+["Start","Demolitionist","Carry an explosive, Merchant moved in","Bombs and dynamite for digging"],
+["Start","Arms Dealer","Carry a gun or bullets","Minishark, bullets, Flintlock"],
+["Start","Angler","Find him asleep at the Ocean and talk to him","Daily fishing quests with great rewards"],
+["Start","Painter","8 NPCs moved in","Paint and furniture"],
+["Start","Dye Trader","Carry a dye or Strange Plant","Dyes"],
+["Start","Zoologist","Fill 10% of your Bestiary","Town pet licenses, critter items"],
+["Start","Golfer","Rescue him in the Underground Desert","Golf gear"],
+["Start","Stylist","Rescue her in an underground spider nest","Haircuts"],
+["Early","Dryad","Beat Eye of Cthulhu, your evil boss or Skeletron","Purification Powder, seeds, world evil %"],
+["Early","Goblin Tinkerer","Beat a Goblin Army, then rescue him underground","Reforging and the Tinkerer's Workshop for combining accessories"],
+["Early","Tavernkeep","Beat your evil boss, then find him on the surface","Old One's Army event and its gear"],
+["Early","Witch Doctor","Beat Queen Bee","Imbuing Station, flasks, summoner gear"],
+["Early","Clothier","Beat Skeletron","Vanity clothes"],
+["Early","Mechanic","Rescue her in the Dungeon after Skeletron","Wire, Mechanical Ruler"],
+["Early","Party Girl","14 NPCs moved in (random)","Party items"],
+["Hardmode","Wizard","Rescue him in the Caverns","Crystal Ball, Ice Rod"],
+["Hardmode","Truffle","Build a house in a surface Glowing Mushroom biome","Autohammer (for Shroomite), Mushroom Spear"],
+["Hardmode","Tax Collector","Use Purification Powder on a Tortured Soul in the Underworld","Collects money over time"],
+["Hardmode","Pirate","Beat a Pirate Invasion","Cannon, pirate items"],
+["Hardmode","Steampunker","Beat any mechanical boss","Clentaminator, Jetpack, teleporters"],
+["Hardmode","Santa Claus","Beat the Frost Legion","Christmas decorations"],
+["Late","Cyborg","Beat Plantera","Rockets, Nanite Fuel; Proximity Mine Launcher"],
+["Late","Princess","Have most other NPCs moved in","Decor and vanity"],
+["Visitors","Traveling Merchant","Visits randomly once you have 2 NPCs","Rare items. Check his stock every visit"],
+["Visitors","Skeleton Merchant","Found randomly underground","Sells Magic Lantern, Bone Torch and more"]
+];
+const EV=[
+["Blood Moon","Random at night, or use a Bloody Tear","Pre-Hardmode","Dreadnautilus (fish during a Blood Moon in Hardmode) drops Sanguine Staff","Zombies open doors. Good for money and the Moneytrough piggy bank."],
+["Goblin Army","Goblin Battle Standard, or random after you break a Shadow Orb","Pre-Hardmode","Goblin Summoner in Hardmode drops Shadowflame Knife and Hex Doll","Drops Spiky Balls, Harpoon and Tattered Cloth. Lets you rescue the Goblin Tinkerer."],
+["Old One's Army","Eternia Crystal on the Tavernkeep's stand","Tier 1 after Eye or evil boss, tier 2 after a mechanical boss, tier 3 after Golem","Dark Mage, Ogre, Betsy","Defender Medals buy strong sentries and armor sets for every class."],
+["Pirate Invasion","Pirate Map, or random in Hardmode","Hardmode","Flying Dutchman","Coin Gun, Lucky Coin, Discount Card. Frees the Pirate NPC."],
+["Solar Eclipse","Solar Tablet, or random daytime in Hardmode","Hardmode, Mothron after a mechanical boss","Mothron","Broken Hero Sword (part of Terra Blade), Death Sickle, Eye of the Golem."],
+["Frost Legion","Snow Globe","Hardmode","None","Easy. Mainly for the Santa Claus NPC."],
+["Pumpkin Moon","Pumpkin Moon Medallion at night","After Plantera","Mourning Wood, Pumpking","Spooky Wood for the best summoner armor, The Horseman's Blade (Zenith part), Raven Staff."],
+["Frost Moon","Naughty Present at night","After Plantera","Everscream, Santa-NK1, Ice Queen","Chain Gun, Razorpine, North Pole, Blizzard Staff, Elf Melter."],
+["Martian Madness","Let a Martian Probe spot you and escape (after Golem)","After Golem","Martian Saucer","Influx Waver (Zenith part), Xenopopper, Xeno Staff, Cosmic Car Key mount."],
+["Torch God","Place about 100 torches close together underground","Any time","Torch God","Torch God's Favor: torches automatically match the biome."]
+];
+const G={
+melee:[["Pre-Hardmode","Molten armor","Night's Edge, Volcano, Sunfury","Cobalt Shield, Feral Claws, Hermes Boots"],["Early Hardmode","Adamantite or Titanium armor","Adamantite or Titanium sword","Warrior Emblem, Cross Necklace"],["After mechanical bosses","Hallowed armor","Excalibur, True Excalibur","Avenger Emblem, Mechanical Glove"],["After Plantera / Golem","Turtle armor, then Beetle armor","Terra Blade, Flairon, Influx Waver","Fire Gauntlet, Berserker's Glove"],["Endgame","Solar Flare armor","Zenith, Meowmere, Star Wrath, Solar Eruption","Celestial Shell, Fire Gauntlet, Destroyer Emblem"]],
+ranged:[["Pre-Hardmode","Necro armor or Fossil armor","Minishark, Phoenix Blaster, Molten Fury, Bee's Knees","Hermes Boots, Cobalt Shield"],["Early Hardmode","Adamantite or Titanium armor","Clockwork Assault Rifle, Daedalus Stormbow","Ranger Emblem, Magic Quiver"],["After mechanical bosses","Hallowed armor","Megashark with Crystal Bullets","Avenger Emblem, Magic Quiver"],["After Plantera / Golem","Shroomite armor","Chain Gun, Tsunami, Venus Magnum, Stynger","Sniper Scope"],["Endgame","Vortex armor","S.D.M.G., Phantasm, Celebration Mk2, Vortex Beater","Celestial Shell, Sniper Scope, Destroyer Emblem"]],
+magic:[["Pre-Hardmode","Jungle armor, then Meteor armor","Water Bolt, Space Gun, Demon Scythe, Flower of Fire","Band of Starpower, Mana Flower"],["Early Hardmode","Adamantite or Titanium armor","Crystal Storm, Cursed Flames, Golden Shower","Sorcerer Emblem, Celestial Cuffs"],["After mechanical bosses","Hallowed armor","Golden Shower, Crystal Storm","Avenger Emblem, Mana Flower"],["After Plantera / Golem","Spectre armor","Razorblade Typhoon, Bubble Gun, Heat Ray, Bat Scepter","Celestial Emblem, Mana Flower"],["Endgame","Nebula armor","Last Prism, Lunar Flare, Nebula Blaze","Celestial Shell, Celestial Emblem, Destroyer Emblem"]],
+summon:[["Pre-Hardmode","Bee armor, then Obsidian armor","Imp Staff, Hornet Staff, Flinx Staff","Pygmy Necklace, Hermes Boots"],["Early Hardmode","Spider armor","Spider Staff, Blade Staff, Sanguine Staff, Firecracker","Summoner Emblem, Pygmy Necklace"],["After mechanical bosses","Hallowed armor","Optic Staff","Avenger Emblem, Pygmy Necklace"],["After Plantera / Golem","Spooky armor","Raven Staff, Xeno Staff, Tempest Staff, Deadly Sphere Staff, Pygmy Staff","Papyrus Scarab, Necromantic Scroll"],["Endgame","Stardust armor","Terraprisma, Stardust Dragon Staff, Kaleidoscope","Papyrus Scarab, Celestial Shell"]]
+};
+const IT=[
+["Copper or tin","Mine Copper or Tin ore near the surface, smelt bars at a Furnace, craft at an Anvil"],
+["Wood armor","Wood at a Work Bench"],
+["Wooden Bow","10 Wood at a Work Bench"],
+["Flaming Arrows","Wooden Arrows + a Torch"],
+["Wand of Sparking","Found in Wooden Chests on the surface"],
+["Finch Staff","Found in surface Wooden Chests and Living Tree chests"],
+["Gold or platinum","Mine Gold or Platinum ore underground, smelt bars at a Furnace, craft at an Anvil"],
+["Enchanted Boomerang","Found in surface and underground chests"],
+["Minishark","Buy from the Arms Dealer for 35 gold"],
+["Gem staff","Gems + bars at an Anvil (Amethyst staff is the cheapest; Ruby is the best early one)"],
+["Flinx Staff","Flinx Fur (from Flinxes in the underground Snow biome) + gold or platinum bars at an Anvil"],
+["Enchanted Sword","Rare sword shrines underground, or Gold Chests"],
+["Starfury","Chests on floating sky islands"],
+["Demon Bow","Demonite bars at an Anvil (Demonite ore: Eye of Cthulhu or the Corruption)"],
+["Jester's Arrows","Wooden Arrows + a Fallen Star (they fall at night)"],
+["Vilethorn","Chance to get one when you break a Shadow Orb in the Corruption"],
+["Vampire Frog Staff","Fishing during a Blood Moon: the enemies you hook can drop it"],
+["Light's Bane","Demonite bars at an Anvil"],
+["Shadow armor","Demonite bars + Shadow Scales (from Eater of Worlds) at an Anvil"],
+["Silver Bullets","Musket Balls + a Silver bar at an Anvil"],
+["Space Gun","Meteorite bars at an Anvil. Mine a fallen meteor (falls after you break a Shadow Orb)"],
+["Meteor armor","Meteorite bars at an Anvil"],
+["Leather Whip","Leather at a Work Bench. Make Leather from Rotten Chunks"],
+["Bee Keeper","Queen Bee drop"],
+["Bee's Knees","Queen Bee drop"],
+["Fossil armor","Sturdy Fossils: smelt Desert Fossil blocks from the Underground Desert at a Furnace"],
+["Hornet Staff","Crafted with Bee Wax from Queen Bee plus Jungle materials. Ask the Guide for the exact recipe"],
+["Bee armor","Bee Wax from Queen Bee at a Work Bench"],
+["Necro armor","Bones from Dungeon enemies + Cobwebs (after Skeletron)"],
+["Water Bolt","Found on bookshelves in the Dungeon (after Skeletron)"],
+["Night's Edge","Light's Bane + Muramasa (Dungeon chests) + Blade of Grass (Jungle) + Volcano, at a Demon Altar"],
+["Volcano","Hellstone bars at an Anvil"],
+["Sunfury","Shadow Chests in the Underworld. Open them with a Shadow Key from the Dungeon"],
+["Molten","Hellstone bars. Mine Hellstone in the Underworld and smelt it at a Hellforge (needs a Molten Pickaxe or better)"],
+["Hellfire Arrows","Wooden Arrows + a Hellstone bar"],
+["Phoenix Blaster","Handgun (Dungeon chests) + Hellstone bars"],
+["Imp Staff","Hellstone bars at an Anvil"],
+["Demon Scythe","Dropped by Demons in the Underworld"],
+["Flower of Fire","Shadow Chests in the Underworld"],
+["Jungle armor","Jungle Spores and Stingers from the underground Jungle"],
+["Obsidian armor","Obsidian and Silk, plus a few more items. Ask the Guide for the exact recipe"],
+["Mythril or Orichalcum","Hardmode ore that appears after you smash Demon Altars with the Pwnhammer"],
+["Adamantite or Titanium","Hardmode ore from smashing more Demon Altars; smelt at an Adamantite or Titanium Forge"],
+["Clockwork Assault Rifle","Wall of Flesh drop"],
+["Firecracker","Wall of Flesh drop"],
+["Crystal Storm","Crystal Shards (from the Hallow) + a Spell Tome (Dungeon) at a Bookcase"],
+["Cursed Flames","Cursed Flames (from Corruption Hardmode enemies) + a Spell Tome at a Bookcase"],
+["Golden Shower","Ichor (from Crimson Hardmode enemies) + a Spell Tome at a Bookcase. If your world is Corruption, get Ichor in another world or use Cursed Flames"],
+["Spider","Spider Fangs from Black Recluses in underground spider nests (Hardmode)"],
+["Daedalus Stormbow","Hallowed Mimic. Put a Key of Light (Souls of Light from the underground Hallow) in an empty chest"],
+["Holy Arrows","Wooden Arrows + Pixie Dust + a Unicorn Horn (both from the Hallow)"],
+["Blade Staff","Queen Slime drop"],
+["Sanguine Staff","Dreadnautilus: fish during a Blood Moon in Hardmode"],
+["Excalibur","Hallowed bars (from the mechanical bosses) at a Mythril Anvil"],
+["Hallowed armor","Hallowed bars from the mechanical bosses"],
+["Megashark","Minishark + Illegal Gun Parts (Arms Dealer, at night) + Shark Fins + Souls of Might"],
+["Crystal Bullets","Musket Balls + Crystal Shards"],
+["Optic Staff","Hallowed bars + Souls of Sight (The Twins) + Lenses"],
+["True Excalibur","Excalibur + Chlorophyte bars"],
+["True Night's Edge","Night's Edge + Souls of Fright, Might and Sight"],
+["Chlorophyte","Chlorophyte ore in the underground Jungle (needs a Pickaxe Axe or Drax)"],
+["Seedler","Plantera drop"],["Flower Pow","Plantera drop"],["Venus Magnum","Plantera drop"],["Leaf Blower","Plantera drop"],["Nettle Burst","Plantera drop"],["Pygmy Staff","Plantera drop"],
+["Turtle armor","Chlorophyte bars + Turtle Shells (Giant Tortoises, underground Jungle)"],
+["Shroomite armor","Shroomite bars: Chlorophyte bars + Glowing Mushrooms at the Truffle's Autohammer"],
+["Spectre armor","Hallowed bars + Ectoplasm (Dungeon Spirits, after Plantera)"],
+["Terra Blade","True Night's Edge + True Excalibur + Broken Hero Sword (Mothron, Solar Eclipse)"],
+["Possessed Hatchet","Golem drop"],["Stynger","Golem drop"],["Heat Ray","Golem drop"],
+["Beetle armor","Turtle armor + Beetle Husks (Golem)"],
+["Chain Gun","Frost Moon event drop"],
+["Bat Scepter","Pumpkin Moon event drop"],["Raven Staff","Pumpkin Moon event drop"],
+["Spooky armor","Spooky Wood from the Pumpkin Moon"],
+["Flairon","Duke Fishron drop"],["Tsunami","Duke Fishron drop"],["Razorblade Typhoon","Duke Fishron drop"],["Bubble Gun","Duke Fishron drop"],["Tempest Staff","Duke Fishron drop"],
+["Xeno Staff","Martian Saucer (Martian Madness)"],["Influx Waver","Martian Saucer (Martian Madness)"],
+["Deadly Sphere Staff","Deadly Spheres during a Solar Eclipse"],
+["Solar Eruption","Solar Fragments at the Ancient Manipulator"],["Daybreak","Solar Fragments at the Ancient Manipulator"],
+["Phantasm","Vortex Fragments at the Ancient Manipulator"],["Vortex Beater","Vortex Fragments at the Ancient Manipulator"],
+["Nebula Arcanum","Nebula Fragments at the Ancient Manipulator"],["Nebula Blaze","Nebula Fragments at the Ancient Manipulator"],
+["Stardust Dragon Staff","Stardust Fragments at the Ancient Manipulator"],["Stardust Cell Staff","Stardust Fragments at the Ancient Manipulator"],
+["Solar Flare armor","Solar Fragments + Luminite bars (Moon Lord)"],["Vortex armor","Vortex Fragments + Luminite bars (Moon Lord)"],["Nebula armor","Nebula Fragments + Luminite bars (Moon Lord)"],["Stardust armor","Stardust Fragments + Luminite bars (Moon Lord)"],
+["Zenith","10 swords combined; see the Zenith section below"],
+["Meowmere","Moon Lord drop"],["Star Wrath","Moon Lord drop"],["Last Prism","Moon Lord drop"],["Lunar Flare","Moon Lord drop"],["Celebration Mk2","Moon Lord drop"],["S.D.M.G.","Rare Moon Lord drop"],
+["Terraprisma","Empress of Light, only if you beat her in daytime"],["Kaleidoscope","Empress of Light drop"],
+["Cobalt Shield","Gold Chests in the Dungeon"],["Feral Claws","Jungle chests"],["Hermes Boots","Underground chests"],
+["Warrior Emblem","Wall of Flesh drop (one emblem per kill)"],["Ranger Emblem","Wall of Flesh drop (one emblem per kill)"],["Sorcerer Emblem","Wall of Flesh drop (one emblem per kill)"],["Summoner Emblem","Wall of Flesh drop (one emblem per kill)"],
+["Cross Necklace","Mimics in Hardmode"],
+["Avenger Emblem","Any class emblem + 5 Souls each of Might, Sight and Fright at a Tinkerer's Workshop"],
+["Mechanical Glove","Power Glove + Avenger Emblem + Souls of Might, Sight and Fright"],
+["Fire Gauntlet","Mechanical Glove + Magma Stone at a Tinkerer's Workshop"],
+["Berserker's Glove","Power Glove + Flesh Knuckles at a Tinkerer's Workshop"],
+["Magic Quiver","Skeletons in the Hardmode caverns"],
+["Sniper Scope","Rifle Scope (Skeleton Snipers, Dungeon after Plantera) + Destroyer Emblem"],
+["Destroyer Emblem","Golem drop"],
+["Band of Starpower","Chance to get one when you break a Shadow Orb"],
+["Mana Flower","Nature's Gift (Jungle grass) + Band of Starpower at a Tinkerer's Workshop"],
+["Celestial Cuffs","Magic Cuffs + Celestial Magnet at a Tinkerer's Workshop"],
+["Celestial Emblem","Celestial Magnet + Sorcerer Emblem at a Tinkerer's Workshop"],
+["Celestial Shell","Combine Moon Charm, Neptune's Shell, Moon Stone and Sun Stone at a Tinkerer's Workshop"],
+["Pygmy Necklace","Buy from the Witch Doctor"],
+["Papyrus Scarab","Hercules Beetle + Necromantic Scroll at a Tinkerer's Workshop"],
+["Necromantic Scroll","Mothron drop (Solar Eclipse)"]
+];
+const how=t=>{const l=t.toLowerCase();return IT.filter(i=>l.includes(i[0].toLowerCase()))};
+const howHtml=t=>{const h=how(t);return h.length?`<ul class="how">${h.map(i=>`<li><b>${i[0]}</b>: ${i[1]}</li>`).join("")}</ul>`:""};
+const ACC=[["Movement","Terraspark Boots (run fast, fly briefly, walk on lava)"],["Jumps","Bundle of Balloons, then wings"],["Best wings","Empress Wings, Fishron Wings, Celestial Starboard or your class's pillar wings"],["Defense","Ankh Shield (blocks knockback and most debuffs)"],["Flight","Soaring Insignia (Empress, Expert): unlimited flight time"],["All-round","Celestial Shell; Worm Scarf or Brain of Confusion"]];
+const Z=[["Copper Shortsword","Start of every character"],["Enchanted Sword","Enchanted Sword shrine underground"],["Starfury","Sky island chests"],["Bee Keeper","Queen Bee"],["Seedler","Plantera"],["The Horseman's Blade","Pumpking (Pumpkin Moon)"],["Influx Waver","Martian Saucer"],["Terra Blade","True Night's Edge + True Excalibur + Broken Hero Sword"],["Star Wrath","Moon Lord"],["Meowmere","Moon Lord"]];
+const col={pre:"#3f9b3a",hm:"#d94fa8",post:"#6c4fd9"};
+let done=new Set(),filt="all",cls="melee";
+try{done=new Set(JSON.parse(localStorage.getItem("tg-done")||"[]"))}catch(e){}
+try{cls=localStorage.getItem("tg-cls")||"melee"}catch(e){}
+const save=()=>{try{localStorage.setItem("tg-done",JSON.stringify([...done]))}catch(e){}};
+B.forEach((b,i)=>b.i=i+1);
+const card=b=>`<article class="boss${done.has(b.i)?" done":""}" data-i="${b.i}" ${(filt==="req"&&b.o)||(filt==="opt"&&!b.o)?"hidden":""}>
+<button class="chk" style="background:${col[b.s]}" aria-pressed="${done.has(b.i)}" aria-label="Mark ${b.n} beaten">${done.has(b.i)?"✓":b.i}</button>
+<div><div class="hd"><h3>${b.n}</h3><span class="tag${b.o?" o":""}">${b.o?"Optional":"Required"}</span></div>
+<div class="facts"><div><b>How to summon</b>${b.sum}</div><div><b>Best drops</b>${b.drops}</div><div class="wide"><b>Gear check (${CL[cls]})</b>${GB[b.i-1][CN[cls]]}${howHtml(GB[b.i-1][CN[cls]])}</div><div><b>NPCs and unlocks</b>${NB[b.i-1]}</div></div>
+<p class="tip">${b.tip}</p></div></article>`;
+const lists=()=>{for(const s of ["pre","hm","post"])document.getElementById("list-"+s).innerHTML=B.filter(b=>b.s===s).map(card).join("");
+const c=done.size;document.getElementById("cnt").textContent=c;document.getElementById("tot").textContent=B.length;document.getElementById("fill").style.width=(c/B.length*100)+"%";draw()};
+document.addEventListener("click",e=>{const k=e.target.closest(".chk");if(!k)return;const i=+k.closest(".boss").dataset.i;done.has(i)?done.delete(i):done.add(i);save();window.TGSync&&TGSync.set(i,done.has(i));lists()});
+for(const [id,v] of [["f-all","all"],["f-req","req"],["f-opt","opt"]])document.getElementById(id).addEventListener("click",()=>{filt=v;for(const x of ["f-all","f-req","f-opt"])document.getElementById(x).setAttribute("aria-pressed",x===id);lists()});
+document.getElementById("events-list").innerHTML=EV.map(e=>`<div class="ecard"><h3>${e[0]}</h3><p><b>Start:</b> ${e[1]}</p><p><b>When:</b> ${e[2]}</p><p><b>Mini-bosses:</b> ${e[3]}</p><p>${e[4]}</p></div>`).join("");
+const gear=()=>{document.getElementById("gear-body").innerHTML=G[cls].map(r=>`<tr>${r.map((c,j)=>`<td data-l="${["Stage","Armor","Weapons","Key accessories"][j]}">${c}</td>`).join("")}</tr>`).join("");document.querySelectorAll(".cls button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===cls));document.getElementById("gear-how").innerHTML=howHtml(G[cls].map(r=>r.slice(1).join(", ")).join(", "))};
+document.querySelectorAll(".cls button").forEach(b=>b.addEventListener("click",()=>{cls=b.dataset.c;try{localStorage.setItem("tg-cls",cls)}catch(e){}gear();lists()}));
+document.getElementById("npc-body").innerHTML=NPC.map(r=>`<tr>${r.map((c,j)=>`<td data-l="${["When","NPC","How they move in","Why you want them"][j]}">${c}</td>`).join("")}</tr>`).join("");
+document.getElementById("acc").innerHTML=ACC.map(a=>`<div><b>${a[0]}</b>${a[1]}</div>`).join("");
+document.getElementById("zen").innerHTML=Z.map(z=>`<div><b>${z[0]}</b>${z[1]}</div>`).join("");
+const s=document.getElementById("map");
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;const sf=H*.3,y=v=>v*H;
+let g=`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1030"/><stop offset=".55" stop-color="#3a72c4"/><stop offset="1" stop-color="#8fd0f5"/></linearGradient><linearGradient id="hl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1210"/><stop offset="1" stop-color="#7a1d0c"/></linearGradient></defs>`;
+g+=`<rect width="${W}" height="${sf}" fill="url(#sk)"/>`;
+let p=`M0 ${sf}`;for(let i=0;i<=40;i++){const x=W*i/40;p+=` L${x} ${sf-6-6*Math.sin(i*1.3)-4*Math.cos(i*.7)}`}p+=` L${W} ${H} L0 ${H}Z`;
+g+=`<path d="${p}" fill="#6b4226"/><path d="${p}" fill="none" stroke="#3f9b3a" stroke-width="7"/>`;
+g+=`<rect y="${H*.5}" width="${W}" height="${H*.3}" fill="#4a4d55"/><rect y="${H*.8}" width="${W}" height="${H*.2}" fill="url(#hl)"/>`;
+for(let i=0;i<9;i++){const x=W*(.05+i*.11);g+=`<ellipse cx="${x}" cy="${H*(.6+((i*37)%17)/100)}" rx="${W*.04}" ry="${H*.035}" fill="#2f3137"/>`}
+for(let i=0;i<14;i++){g+=`<circle cx="${W*((i*53)%100)/100}" cy="${H*.95-((i*29)%6)}" r="${4+i%4}" fill="#ff6b1a"/>`}
+const zones=[[0,.07,"#1f7fbf","Ocean"],[.08,.2,"#4b5a8c","Dungeon"],[.22,.32,"#e8f1f7","Snow"],[.32,.4,"#f3c7e6","Hallow"],[.55,.68,"#7a5aa8","Evil biome"],[.68,.76,"#e2c27a","Desert"],[.76,.93,"#2f7a2a","Jungle"],[.93,1,"#1f7fbf","Ocean"]];
+for(const z of zones)g+=`<rect x="${W*z[0]}" y="${sf-4}" width="${W*(z[1]-z[0])}" height="10" fill="${z[2]}"/>`;
+if(W>=520){for(const z of zones)g+=`<text x="${W*(z[0]+z[1])/2}" y="${sf+28}" text-anchor="middle">${z[3]}</text>`;
+g+=`<text x="12" y="${H*.47}">Underground</text><text x="12" y="${H*.77}">Caverns</text><text x="12" y="${H*.97}">Underworld</text><text x="12" y="20">Space</text>`}
+const r=W<520?10:13;
+for(const b of B){if((filt==="req"&&b.o)||(filt==="opt"&&!b.o))continue;const cx=W*b.x,cy=y(b.y),c=col[b.s],d=done.has(b.i);
+g+=`<g><title>${b.i}. ${b.n}</title><circle cx="${cx}" cy="${cy}" r="${r+3}" fill="rgba(0,0,0,.35)"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="${b.o?"#fff":c}" stroke="${c}" stroke-width="${b.o?4:2}" opacity="${d?.5:1}"/><text class="n" x="${cx}" y="${cy+4}" text-anchor="middle" style="fill:${b.o?c:"#fff"}">${d?"✓":b.i}</text></g>`}
+s.innerHTML=g};
+const ro=new ResizeObserver(draw);ro.observe(s);
+const items=()=>{const q=document.getElementById("q").value.trim().toLowerCase();const r=IT.filter(i=>!q||i[0].toLowerCase().includes(q)||i[1].toLowerCase().includes(q)).sort((a,b)=>a[0].localeCompare(b[0]));document.getElementById("item-body").innerHTML=r.length?r.map(i=>`<tr><td data-l="Item">${i[0]}</td><td data-l="How to get it">${i[1]}</td></tr>`).join(""):`<tr><td colspan="2">No match. Try part of the name.</td></tr>`};
+document.getElementById("q").addEventListener("input",items);
+lists();gear();items();
+window.TGLocal=()=>[...done];
+addEventListener("tg-sync",e=>{done=new Set(e.detail.map(Number));save();lists()});
+const jn=()=>window.TGSync?TGSync.join(document.getElementById("wc").value):document.getElementById("ws").textContent="Sync isn't set up yet. See the README.";
+document.getElementById("wj").addEventListener("click",jn);
+document.getElementById("wc").addEventListener("keydown",e=>{if(e.key==="Enter")jn()});
+}
+</script>
+<script>window.TG_GUIDE="vanilla"</script>
+<script src="config.js"></script>
+<script type="module" src="sync.js"></script>
+</body>
+</html>

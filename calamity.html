@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calamity Progression Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a game companion you keep open beside Terraria
+   IDEA a Calamity world cross-section, the way a Terraria map reads: sky, surface, caverns, underworld
+   PICTURE the world sliced open with every boss pinned where you fight it, numbered in order
+   COLOUR sky blue, grass green, dirt brown, lava orange; Hallow pink for Hardmode, lunar violet for endgame
+   TYPE Pixelify Sans for headings + Nunito Sans text
+   LAYOUT title and tracker on top, cross-section full width, then stage bands; one column on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121410);--ink:light-dark(#1c1a16,#ecebe4);--mute:light-dark(#5b574e,#a9a69b);--line:light-dark(#e3dfd4,#2d2f28);--card:light-dark(#ffffff,#1a1c17);--sky:#5aa9e6;--grass:#3f9b3a;--dirt:#6b4226;--lava:#ff6b1a;--hallow:#d94fa8;--lunar:#6c4fd9;--pre:light-dark(#e8f4e2,#17241a);--hm:light-dark(#fbe8f3,#2a1624);--post:light-dark(#ece8fb,#1b1830);--ev:light-dark(#fdf0e2,#2a1e12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Pixelify Sans","Nunito Sans",sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:6px}
+h3{font-size:20px}
+p{margin:.4em 0}
+a{color:inherit}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:linear-gradient(#3d8fd6,#7cc1f2);color:#0c1b2a}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end}
+.top p{font-size:17px;max-width:60ch}
+.tracker{background:rgba(255,255,255,.82);border-radius:14px;padding:16px 18px;color:#1c1a16}
+.tracker b{font-size:28px;font-family:"Pixelify Sans",sans-serif}
+.bar{height:14px;border-radius:7px;background:#d9e6d3;overflow:hidden;margin:8px 0 12px}
+.bar i{display:block;height:100%;background:var(--grass);width:0;transition:width .4s}
+.ctl{display:flex;flex-wrap:wrap;gap:8px}
+.ctl button,.cls button{font:700 15px "Nunito Sans",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--dirt);background:#fff;color:#3a2414;cursor:pointer}
+.ctl button[aria-pressed=true],.cls button[aria-pressed=true]{background:var(--dirt);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--lava);outline-offset:2px}
+.map{position:relative;height:clamp(300px,42vw,480px);background:#0b1030}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map svg text{font:700 13px "Nunito Sans",sans-serif;paint-order:stroke;stroke:rgba(0,0,0,.55);stroke-width:3px;fill:#fff}
+.map svg .n{font:700 12px "Nunito Sans",sans-serif;stroke:none;fill:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);padding:10px max(5vw,16px);border-bottom:1px solid var(--line)}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--c)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);overflow-x:auto}
+nav a{flex:none;text-decoration:none;font-weight:700;padding:10px 14px;border-radius:20px}
+nav a:hover{background:var(--line)}
+.pre{background:var(--pre)}.hm{background:var(--hm)}.post{background:var(--post)}.ev{background:var(--ev)}
+.lead{color:var(--mute);max-width:70ch;margin-bottom:18px}
+.boss{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.boss.done{opacity:.55}
+.boss.done h3{text-decoration:line-through}
+.chk{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;font:700 18px "Pixelify Sans",sans-serif;color:#fff;cursor:pointer;border:0}
+.boss .hd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.tag{font-size:13px;font-weight:800;padding:2px 10px;border-radius:12px;background:var(--line);color:var(--ink)}
+.tag.c{background:#ffd6cc;color:#8a1c00}
+.tag.o{background:#ffe2b8;color:#6b3a00}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:6px 20px;margin-top:8px;font-size:15px}
+.facts div b{display:block;font-size:13px;color:var(--mute)}
+.wide{grid-column:1/-1}
+.how{margin:6px 0 0;padding:8px 12px 8px 26px;background:var(--line);border-radius:10px;font-size:14px}
+.how li{margin:2px 0}
+.how b{display:inline;font-size:14px;color:var(--ink)}
+#q{font:16px "Nunito Sans",sans-serif;width:min(100%,420px);min-height:44px;padding:0 14px;border:2px solid var(--dirt);border-radius:22px;margin:6px 0 14px;background:var(--card);color:var(--ink)}
+.tip{margin-top:8px;font-size:15px;border-left:3px solid var(--lava);padding-left:10px}
+.cls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.tbl{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--mute)}
+td:first-child{font-weight:800;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26em),1fr));gap:12px}
+.ecard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.ecard p{font-size:15px}
+.zen{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:8px;margin-top:12px}
+.zen div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px}
+.zen b{display:block}
+footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+.world{margin-top:12px}
+.world label{display:block;font-weight:800;font-size:14px}
+.wrow{display:flex;gap:8px;margin:4px 0}
+.wrow input{flex:1;font:16px "Nunito Sans",sans-serif;min-height:44px;padding:0 12px;border:2px solid var(--dirt);border-radius:22px;background:#fff;color:#1c1a16}
+.wrow button{font:700 15px "Nunito Sans",sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:0;background:var(--grass);color:#fff;cursor:pointer}
+.world small{display:block;font-size:13px;color:#3a3a3a}
+.home{color:#0c1b2a;font-weight:800}
+@media(max-width:760px){.top .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 10px}.stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute);font-weight:700}td:first-child{white-space:normal}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <div>
+      <p style="margin:0 0 8px"><a class="home" href="index.html">← All guides</a></p>
+      <h1>Calamity progression guide</h1>
+      <p>All the vanilla and Calamity bosses in the order to fight them, the gear and armor to have for your class at each step, and the NPCs each boss unlocks. Pick your class, then tap a boss's number to mark it beaten.</p>
+    </div>
+    <div class="tracker">
+      <div><b id="cnt">0</b> of <span id="tot">0</span> bosses beaten</div>
+      <div class="bar"><i id="fill"></i></div>
+      <div class="world">
+        <label for="wc">World code (share it with your brother)</label>
+        <div class="wrow"><input id="wc" type="text" placeholder="e.g. dimension-of-hate" autocomplete="off" spellcheck="false"><button id="wj">Join</button></div>
+        <small id="ws">Not synced: progress is saved on this device only.</small>
+      </div>
+      <div class="ctl" role="group" aria-label="Filter bosses">
+        <button id="f-all" aria-pressed="true">All bosses</button>
+        <button id="f-cal" aria-pressed="false">Calamity only</button>
+        <button id="f-opt" aria-pressed="false">Optional only</button>
+      </div>
+      <div class="cls" role="group" aria-label="Your class" style="margin:10px 0 0">
+        <button data-c="melee" aria-pressed="true">Melee</button>
+        <button data-c="ranged" aria-pressed="false">Ranged</button>
+        <button data-c="magic" aria-pressed="false">Magic</button>
+        <button data-c="summon" aria-pressed="false">Summoner</button>
+        <button data-c="rogue" aria-pressed="false">Rogue</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="map" aria-label="World cross-section with each boss placed where you fight it"><svg id="map"></svg></div>
+<div class="legend"><span style="--c:var(--grass)">Pre-Hardmode</span><span style="--c:var(--hallow)">Hardmode</span><span style="--c:var(--lunar)">Post-Moon Lord</span><span>Numbers match the order below. Hollow rings are optional.</span></div>
+
+<nav><div class="scroll"><a href="#pre">Pre-Hardmode</a><a href="#hm">Hardmode</a><a href="#post">Post-Moon Lord</a><a href="#armor">Armor path</a><a href="#items">Item finder</a><a href="#npcs">NPCs</a><a href="#minis">Mini-bosses</a><a href="#tips">Tips</a></div></nav>
+
+<section class="band pre" id="pre"><div class="wrap">
+  <h2>Pre-Hardmode: 11 bosses</h2>
+  <p class="lead">Calamity bosses are mixed in among the vanilla ones. Bosses with the <b>Calamity</b> tag are new. The rest are vanilla, but tougher here.</p>
+  <div id="list-pre"></div>
+</div></section>
+
+<section class="band hm" id="hm"><div class="wrap">
+  <h2>Hardmode: 19 bosses</h2>
+  <p class="lead">Beating the Wall of Flesh starts Hardmode and spawns the Astral Infection. Calamity interleaves its bosses with the mechanical bosses, and Calamitas Clone is the big skill check before Plantera.</p>
+  <div id="list-hm"></div>
+</div></section>
+
+<section class="band post" id="post"><div class="wrap">
+  <h2>Post-Moon Lord: 12 bosses</h2>
+  <p class="lead">This is where most of Calamity's content is. Craft new gear from every boss's drops before moving on.</p>
+  <div id="list-post"></div>
+</div></section>
+
+<section class="band" id="armor"><div class="wrap">
+  <h2>Armor path for your class</h2>
+  <p class="lead">Each row is the armor to wear and the weapons to aim for at that point in the game. Item names link to the wiki page with the full recipe.</p>
+  <div class="tbl"><table class="stack"><thead><tr><th>Stage</th><th>Armor</th><th>Weapons</th></tr></thead><tbody id="gear-body"></tbody></table></div>
+</div></section>
+
+<section class="band" id="items"><div class="wrap">
+  <h2>Where to get every item</h2>
+  <p class="lead">Every armor set and weapon this guide mentions, with how to get it. Calamity items link to the Calamity wiki, which has the full recipe.</p>
+  <label for="q" style="display:block;font-weight:700">Search items</label>
+  <input id="q" type="search" placeholder="e.g. Aerospec armor" autocomplete="off">
+  <div class="tbl"><table class="stack"><thead><tr><th>Item</th><th>How to get it</th></tr></thead><tbody id="item-body"></tbody></table></div>
+</div></section>
+
+<section class="band" id="npcs"><div class="wrap">
+  <h2>NPC progression</h2>
+  <p class="lead">All vanilla NPCs still move in as normal. Calamity adds 5 more. Build a row of small houses early (walls, door, light, table, chair).</p>
+  <div class="tbl"><table class="stack"><thead><tr><th>When</th><th>NPC</th><th>How they move in</th><th>Why you want them</th></tr></thead><tbody id="npc-body"></tbody></table></div>
+</div></section>
+
+<section class="band ev" id="minis"><div class="wrap">
+  <h2>Calamity mini-bosses and events</h2>
+  <p class="lead">These are on top of the vanilla events (Goblin Army, Pumpkin Moon and so on), which still work the same way.</p>
+  <div class="grid2" id="events-list"></div>
+</div></section>
+
+<section class="band" id="tips"><div class="wrap">
+  <h2>Tips for Calamity</h2>
+  <div class="grid2">
+    <div class="ecard"><h3>Start on Expert or Master</h3><p>Calamity's Revengeance and Death modes are switched on with the difficulty button next to your inventory. Leave them off until you're comfortable.</p></div>
+    <div class="ecard"><h3>Arenas matter more than ever</h3><p>Every boss needs a long, flat platform arena with a Campfire, Heart Lantern and buff potions. Most deaths come from fighting on bumpy ground.</p></div>
+    <div class="ecard"><h3>Rogue is the new class</h3><p>Rogue weapons are thrown and build a stealth meter. A full meter makes your next throw a strong stealth strike. The Bandit sells rogue gear after Skeletron.</p></div>
+    <div class="ecard"><h3>Respect the Abyss</h3><p>The Abyss under the Sulphurous Sea is deadly until late game. Explore its top layers in Hardmode and the deepest ones only after Polterghast.</p></div>
+  </div>
+</div></section>
+
+<footer>For Calamity Mod 2.2.4 on tModLoader. Boss order and summon items from the <a href="https://calamitymod.wiki.gg/wiki/Bosses">Calamity wiki</a>. Armor sets come from the wiki's armor list. Weapon picks for the start of the game, early Hardmode and before Providence come from the wiki's class setup guides; the rest of the gear picks are approximate. Calamity is no longer being updated. Your progress is saved in this browser only.</footer>
+
+<script>
+{
+const W1="https://calamitymod.wiki.gg/wiki/",W2="https://terraria.wiki.gg/wiki/";
+const B=[
+["pre",0,0,"King Slime",.44,.29,"Slime Crown, or Slime Rain","Easy warm-up. Fight on a platform.","Nothing new",0],
+["pre",1,0,"Desert Scourge",.73,.27,"Desert Medallion, in the Desert","A worm. Dodge its body and use piercing weapons.","Explore the Sunken Sea under the Desert next",0],
+["pre",0,0,"Eye of Cthulhu",.5,.25,"Suspicious Looking Eye at night","Make a long skybridge and keep moving sideways.","Dryad moves in. Blood Moons can now spawn the Horrible Hog",0],
+["pre",1,0,"Crabulon",.53,.47,"Decapodita Sprout, in the Glowing Mushroom biome","Fight on flat ground; it stomps and shoots mushrooms.","Nothing new",0],
+["pre",0,0,"Eater of Worlds or Brain of Cthulhu",.59,.38,"Worm Food or Bloody Spine in your evil biome","Piercing weapons for Eater of Worlds.","Tavernkeep appears on the surface",1],
+["pre",1,0,"The Hive Mind or The Perforators",.62,.43,"Kill a Hive Tumor (Corruption) or Perforator Cyst (Crimson). After the first kill: Teratoma or Bloody Worm Food","Clear room in the evil biome before you start.","Nothing new",1],
+["pre",0,1,"Queen Bee",.86,.42,"Abeemination, or break a larva in a Jungle hive","Optional. Good early gear.","Witch Doctor moves in",1],
+["pre",0,1,"Deerclops",.28,.27,"Deer Thing in the Snow biome","Optional. Jump over the ice spikes.","Nothing new",1],
+["pre",0,0,"Skeletron",.14,.27,"Talk to the Old Man at the Dungeon at night","Kill the hands first if your damage is low.","Clothier, Dungeon access, Mechanic (rescue in the Dungeon). Bandit once you carry 1 platinum coin",1],
+["pre",1,0,"The Slime God",.47,.2,"Overloaded Sludge, anywhere","Damage the two big slimes evenly.","Purified Gel for Statigel armor",2],
+["pre",0,0,"Wall of Flesh",.5,.9,"Guide Voodoo Doll into Underworld lava","Build a long flat hellbridge first.","Hardmode, Astral Infection, Wizard, Truffle, Tax Collector",2],
+["hm",0,1,"Queen Slime",.37,.36,"Gelatin Crystal in the underground Hallow","Optional. Drops Crystal Assassin armor materials.","Nothing new",3],
+["hm",1,0,"Cryogen",.26,.24,"Cryo Key, in the Snow biome","Long platforms on the surface. Dodge the ice shards.","Archmage moves in",3],
+["hm",0,0,"The Twins",.56,.14,"Mechanical Eye at night","Kill Spazmatism (green) first.","Steampunker after your first mechanical boss",4],
+["hm",1,0,"Aquatic Scourge",.04,.3,"Seafood, in the Sulphurous Sea","Fight in the air above the sea. The water is poisonous.","Harder Acid Rain with Cragmaw Mire",4],
+["hm",0,0,"The Destroyer",.52,.17,"Mechanical Worm at night","Piercing weapons shred it.","Hallowed bars",4],
+["hm",1,0,"Brimstone Elemental",.24,.9,"Charred Idol, in the Brimstone Crag (Underworld)","Bring fire immunity (Obsidian Skin potion).","Brimflame armor for magic",4],
+["hm",0,0,"Skeletron Prime",.6,.18,"Mechanical Skull at night","Kill the arms first.","All 3 mechs: Plantera's Bulb and Chlorophyte",4],
+["hm",1,0,"Calamitas Clone",.44,.13,"Eye of Desolation, on the surface","Big difficulty jump. Bring every buff.","Nothing new",5],
+["hm",0,0,"Plantera",.87,.66,"Plantera's Bulb in the underground Jungle, or Portabulb","Clear a big box in the Jungle mud.","Cyborg moves in. Perennial ore for Reaver armor",5],
+["hm",1,0,"Leviathan and Anahita",.97,.3,"Naiad's Warhorn, or kill the ??? in the Ocean","Fight above the water.","Nothing new",6],
+["hm",1,0,"Astrum Aureus",.66,.25,"Astral Chunk, in the surface Astral Infection","Move away from its stomps.","Nothing new",6],
+["hm",0,0,"Golem",.79,.7,"Lihzahrd Power Cell at the Jungle Temple altar","Fight inside the temple.","Martian Madness, Lunatic Cultist",6],
+["hm",0,1,"Duke Fishron",.965,.22,"Truffle Worm at the Ocean (Sea King sells them)","Optional. Stay over the ocean.","Nothing new",7],
+["hm",1,0,"The Plaguebringer Goliath",.84,.28,"Abombination, in the Jungle","Fast dashes. Wings and a dash accessory.","Plague armor sets",7],
+["hm",0,1,"Empress of Light",.33,.22,"Kill a Prismatic Lacewing in the Hallow at night","Optional. Terraprisma only from a daytime kill.","Nothing new",7],
+["hm",1,0,"Ravager",.4,.26,"Death Whistle, on the surface","Large flat arena.","Nothing new",7],
+["hm",0,0,"Lunatic Cultist",.17,.24,"Kill the cultists at the Dungeon, or Eidolon Tablet","Find the real Cultist among the clones.","Celestial Pillars",7],
+["hm",1,0,"Astrum Deus",.69,.11,"Titan Heart or Starcore at an Astral Beacon, at night","A splitting worm. Spread and piercing weapons.","Astral armor",8],
+["hm",0,0,"Moon Lord",.5,.04,"After the 4 pillars, or a Celestial Sigil","Wide arena, every buff, kill hands then head.","Post-Moon Lord content",8],
+["post",1,0,"Profaned Guardians",.36,.3,"Profaned Shard, in the Underworld or Hallow","Kill the healer first.","Profaned Core to summon Providence",9],
+["post",1,0,"The Dragonfolly",.88,.22,"Exotic Pheromones, in the Jungle","Fast dashes and summoned birds.","Nothing new",9],
+["post",1,0,"Providence, the Profaned Goddess",.39,.19,"Profaned Core, in the Hallow or Underworld","A huge skill check. Much harder at night.","Uelibloom for Tarragon armor",9],
+["post",1,0,"Ceaseless Void",.12,.42,"Mark of Providence, in the Dungeon","Any order with the next two.","Nothing new",10],
+["post",1,0,"Storm Weaver",.55,.07,"Mark of Providence, in the sky","Any order.","Nothing new",10],
+["post",1,0,"Signus",.62,.92,"Mark of Providence, in the Underworld","Any order.","Nothing new",10],
+["post",1,0,"Polterghast",.16,.47,"30 Phantom Spirits, or a Necroplasmic Beacon, in the Dungeon","Big arena in or near the Dungeon.","Deep Abyss, Acid Rain with Mauler and Nuclear Terror",10],
+["post",1,1,"The Old Duke",.03,.22,"Bloodworm in the Sulphurous Sea, or after Acid Rain","Optional.","Sea King sells Bloodworms",11],
+["post",1,0,"The Devourer of Gods",.56,.12,"Cosmic Worm, anywhere","Fast and deadly. A long horizontal arena.","Cosmilite for God Slayer armor",11],
+["post",1,0,"Yharon, Dragon of Rebirth",.46,.07,"Blessed Phoenix Egg, anywhere","Very hard. Use your best flight gear.","Auric Tesla armor",12],
+["post",1,0,"Exo Mechs",.3,.62,"Contact button on a completed Codebreaker","Either order with Calamitas.","Final gear",13],
+["post",1,0,"Supreme Witch, Calamitas",.72,.86,"Ashes of Calamity or Ceremonial Urn at an Altar of the Accursed","Either order with the Exo Mechs.","Brimstone Witch moves in",13]
+].map((r,i)=>({s:r[0],cal:r[1],o:r[2],n:r[3],x:r[4],y:r[5],sum:r[6],tip:r[7],un:r[8],cp:r[9],i:i+1}));
+const CP=["Start of the game","After the first bosses","Before the Wall of Flesh","Early Hardmode","Mechanical bosses","Before Plantera","After Plantera","After Golem","Before Moon Lord","After Moon Lord","After Providence","After Polterghast","After Devourer of Gods","After Yharon"];
+const GR={
+melee:[["Gold or Platinum armor","Starfury, Enchanted Boomerang, Terragrim"],["Victide armor","Light's Bane, Starfury"],["Aerospec armor, then Statigel armor","Night's Edge, Volcano"],["Crystal Assassin or Cobalt armor","Storm Saber, Shadowflame Knife"],["Daedalus armor","Adamantite or Titanium sword, Excalibur"],["Hallowed armor","True Excalibur, True Night's Edge"],["Reaver armor","Seedler, Flower Pow"],["Hydrothermic armor","Terra Blade, Possessed Hatchet"],["Astral armor","Solar Eruption, Influx Waver"],["Solar Flare armor","Ark of the Elements, Greatsword of Judgement, Meowmere"],["Tarragon armor","Drops from Providence and the Sentinels"],["Bloodflare or Omega Blue armor","Drops from Polterghast"],["God Slayer or Silva armor","Drops from the Devourer of Gods"],["Auric Tesla armor","Drops from Yharon"]],
+ranged:[["Fossil or Snow Ruffian armor","Demon Bow with Unholy Arrows, Flintlock Pistol"],["Victide armor","Minishark, Demon Bow"],["Aerospec armor, then Statigel armor","Molten Fury, Phoenix Blaster"],["Crystal Assassin or Cobalt armor","Daedalus Stormbow, Clockwork Assault Rifle"],["Daedalus armor","Daedalus Stormbow with Holy Arrows"],["Hallowed armor","Megashark with Crystal Bullets"],["Reaver armor","Venus Magnum, Megashark with Chlorophyte Bullets"],["Plague Reaper or Hydrothermic armor","Stynger, Tsunami"],["Lunic Corps or Astral armor","Phantasm, Vortex Beater"],["Vortex or Lunic Corps armor","Clockwork Bow, Planetary Annihilation"],["Tarragon armor","Drops from Providence and the Sentinels"],["Bloodflare or Omega Blue armor","Drops from Polterghast"],["God Slayer or Silva armor","Drops from the Devourer of Gods"],["Auric Tesla armor","Drops from Yharon"]],
+magic:[["Gold or Platinum armor + Diamond Robe","Amber Staff, Vilethorn"],["Victide armor","Vilethorn, Space Gun"],["Aerospec armor, then Statigel armor","Water Bolt, Demon Scythe"],["Cobalt or Crystal Assassin armor","Crystal Storm, Cursed Flames"],["Daedalus armor","Crystal Storm, Golden Shower"],["Brimflame or Hallowed armor","Golden Shower, Crystal Storm"],["Reaver armor","Leaf Blower, Nettle Burst"],["Hydrothermic armor","Heat Ray, Razorblade Typhoon"],["Astral armor","Nebula Blaze, Nebula Arcanum"],["Nebula armor","Last Prism, Lunar Flare"],["Prismatic or Tarragon armor","Drops from Providence and the Sentinels"],["Bloodflare or Omega Blue armor","Drops from Polterghast"],["God Slayer or Silva armor","Drops from the Devourer of Gods"],["Auric Tesla armor","Drops from Yharon"]],
+summon:[["Wulfrum armor","Finch Staff, Flinx Staff"],["Victide armor","Flinx Staff, Vampire Frog Staff"],["Aerospec armor, then Statigel armor","Imp Staff, Hornet Staff"],["Spider armor","Spider Staff, Blade Staff"],["Daedalus or Spider armor","Blade Staff, Sanguine Staff"],["Hallowed armor","Optic Staff"],["Fathom Swarmer or Reaver armor","Pygmy Staff, Optic Staff"],["Plaguebringer armor","Raven Staff, Tempest Staff"],["Astral armor","Stardust Dragon Staff, Xeno Staff"],["Stardust armor","Stardust Dragon Staff, Lunar Portal Staff"],["Tarragon armor","Drops from Providence and the Sentinels"],["Bloodflare armor","Drops from Polterghast"],["Fearmonger or Silva armor","Drops from the Devourer of Gods"],["Auric Tesla armor","Drops from Yharon"]],
+rogue:[["Gold or Platinum armor","Throwing Knives, Shurikens"],["Victide armor","Throwing Knives, Bone Javelins"],["Sulphurous or Aerospec armor, then Statigel armor","Rogue weapons from the Bandit"],["Forbidden or Cobalt armor","Rogue weapons from the Bandit"],["Daedalus armor","Drops from Cryogen and Aquatic Scourge"],["Umbraphile or Hallowed armor","Drops from Calamitas Clone"],["Reaver armor","Drops from Plantera and Leviathan"],["Hydrothermic armor","Drops from Plaguebringer Goliath and Ravager"],["Titan Heart or Astral armor","Drops from Astrum Deus"],["Empyrean armor","Drops from Moon Lord and the Profaned Guardians"],["Tarragon armor","Drops from Providence and the Sentinels"],["Bloodflare or Omega Blue armor","Drops from Polterghast"],["God Slayer or Silva armor","Drops from the Devourer of Gods"],["Auric Tesla armor","Drops from Yharon"]]
+};
+const CL={melee:"Melee",ranged:"Ranged",magic:"Magic",summon:"Summoner",rogue:"Rogue"};
+const IT=[
+["Gold or Platinum armor","Mine Gold or Platinum ore underground, smelt bars at a Furnace, craft at an Anvil",0],
+["Fossil","Sturdy Fossils: smelt Desert Fossil blocks from the Underground Desert at a Furnace",0],
+["Snow Ruffian armor","Early Calamity ranged armor. See the wiki for the recipe",1],
+["Diamond Robe","Diamonds + Robe at a Loom",0],
+["Wulfrum armor","Wulfrum Metal Scrap, dropped by Wulfrum robots on the surface",1],
+["Victide armor","Made from ocean and Sunken Sea materials. See the wiki for the recipe",1],
+["Aerospec armor","Aerialite bars. Aerialite ore is found on sky islands",1],
+["Statigel armor","Purified Gel from The Slime God",1],
+["Sulphurous","Acidwood and Acid Rain materials from the Sulphurous Sea",1],
+["Crystal Assassin armor","Queen Slime materials",0],
+["Cobalt","Hardmode ore from smashing altars with the Pwnhammer",0],
+["Forbidden armor","Forbidden Fragments from Sand Elementals during Hardmode sandstorms",0],
+["Spider","Spider Fangs from Black Recluses in underground spider nests (Hardmode)",0],
+["Daedalus armor","Cryonic bars. Cryonic ore appears after you beat Cryogen",1],
+["Brimflame","Available after Brimstone Elemental. See the wiki for the recipe",1],
+["Umbraphile armor","Hardmode rogue armor. See the wiki for the recipe",1],
+["Hallowed armor","Hallowed bars from the mechanical bosses",0],
+["Reaver armor","Perennial bars. Perennial ore appears after Plantera",1],
+["Fathom Swarmer armor","Summoner armor made with Abyss materials. See the wiki",1],
+["Hydrothermic armor","Scoria bars. Scoria ore appears after Golem",1],
+["Plague Reaper armor","Ranged armor from Plague materials. See the wiki",1],
+["Plaguebringer armor","Summoner armor from Plague materials. See the wiki",1],
+["Lunic Corps armor","Late-Hardmode ranged armor. See the wiki",1],
+["Titan Heart armor","Rogue armor using Titan Hearts from Astrum Aureus",1],
+["Astral armor","Astral bars, after Astrum Deus",1],
+["Solar Flare armor","Solar Fragments + Luminite bars (Moon Lord)",0],["Vortex armor","Vortex Fragments + Luminite bars (Moon Lord)",0],["Nebula armor","Nebula Fragments + Luminite bars (Moon Lord)",0],["Stardust armor","Stardust Fragments + Luminite bars (Moon Lord)",0],
+["Empyrean armor","Post-Moon Lord rogue armor. See the wiki",1],
+["Tarragon armor","Uelibloom bars. Uelibloom ore appears after Providence",1],
+["Prismatic armor","Post-Providence magic armor. See the wiki",1],
+["Bloodflare","Bloodstone (after Providence) and Polterghast materials. See the wiki",1],
+["Omega Blue armor","Reaper Teeth from Reaper Sharks in the Abyss, after Polterghast",1],
+["God Slayer","Cosmilite bars from The Devourer of Gods",1],
+["Silva","Post-Devourer armor. See the wiki",1],
+["Fearmonger","Post-Devourer summoner armor. See the wiki",1],
+["Auric Tesla armor","Auric bars after Yharon, plus earlier armor sets",1],
+["Terragrim","Put an Enchanted Sword in Shimmer",1],
+["Storm Saber","Early-Hardmode Calamity sword. See the wiki",1],
+["Ark of the Elements","Post-Moon Lord Calamity sword. See the wiki",1],
+["Greatsword of Judgement","Post-Moon Lord Calamity sword. See the wiki",1],
+["Clockwork Bow","Post-Moon Lord Calamity bow. See the wiki",1],
+["Planetary Annihilation","Post-Moon Lord Calamity bow. Use Wooden Arrows",1],
+["Amber Staff","Amber + bars at an Anvil",0],
+["Starfury","Chests on floating sky islands",0],["Enchanted Boomerang","Surface and underground chests",0],
+["Demon Bow","Demonite bars at an Anvil",0],["Unholy Arrows","Wooden Arrows + Worm Tooth",0],["Flintlock Pistol","Underground chests",0],
+["Light's Bane","Demonite bars at an Anvil",0],["Minishark","Arms Dealer, 35 gold",0],["Vilethorn","Chance from breaking a Shadow Orb",0],["Space Gun","Meteorite bars at an Anvil",0],
+["Night's Edge","Light's Bane + Muramasa + Blade of Grass + Volcano, at a Demon Altar",0],["Volcano","Hellstone bars at an Anvil",0],["Molten Fury","Hellstone bars at an Anvil",0],["Phoenix Blaster","Handgun (Dungeon) + Hellstone bars",0],["Water Bolt","Dungeon bookshelves",0],["Demon Scythe","Dropped by Demons in the Underworld",0],
+["Finch Staff","Surface Wooden Chests and Living Tree chests",0],["Flinx Staff","Flinx Fur (underground Snow) + gold or platinum bars",0],["Vampire Frog Staff","Fishing during a Blood Moon",0],["Imp Staff","Hellstone bars at an Anvil",0],["Hornet Staff","Bee Wax from Queen Bee plus Jungle materials",0],
+["Throwing Knives","Sold by the Merchant; counts as rogue in Calamity",0],["Shurikens","Sold by the Merchant; counts as rogue in Calamity",0],["Bone Javelins","Dungeon enemies; counts as rogue in Calamity",0],
+["Shadowflame Knife","Goblin Summoner (Hardmode Goblin Army)",0],["Daedalus Stormbow","Hallowed Mimic (Key of Light in an empty chest)",0],["Clockwork Assault Rifle","Wall of Flesh drop",0],["Holy Arrows","Wooden Arrows + Pixie Dust + Unicorn Horn",0],
+["Crystal Storm","Crystal Shards + Spell Tome at a Bookcase",0],["Cursed Flames","Cursed Flames + Spell Tome at a Bookcase",0],["Golden Shower","Ichor + Spell Tome at a Bookcase",0],["Blade Staff","Queen Slime drop",0],["Sanguine Staff","Dreadnautilus (Blood Moon fishing in Hardmode)",0],
+["Adamantite or Titanium sword","Adamantite or Titanium bars",0],["Excalibur","Hallowed bars",0],["True Excalibur","Excalibur + Chlorophyte bars",0],["True Night's Edge","Night's Edge + Souls of Fright, Might and Sight",0],
+["Megashark","Minishark + Illegal Gun Parts + Shark Fins + Souls of Might",0],["Crystal Bullets","Musket Balls + Crystal Shards",0],["Chlorophyte Bullets","Musket Balls + Chlorophyte bar",0],["Optic Staff","Hallowed bars + Souls of Sight + Lenses",0],
+["Seedler","Plantera drop",0],["Flower Pow","Plantera drop",0],["Venus Magnum","Plantera drop",0],["Leaf Blower","Plantera drop",0],["Nettle Burst","Plantera drop",0],["Pygmy Staff","Plantera drop",0],
+["Terra Blade","True Night's Edge + True Excalibur + Broken Hero Sword (Mothron)",0],["Possessed Hatchet","Golem drop",0],["Stynger","Golem drop",0],["Heat Ray","Golem drop",0],["Tsunami","Duke Fishron drop",0],["Razorblade Typhoon","Duke Fishron drop",0],["Tempest Staff","Duke Fishron drop",0],["Raven Staff","Pumpkin Moon",0],["Xeno Staff","Martian Saucer",0],["Influx Waver","Martian Saucer",0],
+["Solar Eruption","Solar Fragments at the Ancient Manipulator",0],["Phantasm","Vortex Fragments",0],["Vortex Beater","Vortex Fragments",0],["Nebula Blaze","Nebula Fragments",0],["Nebula Arcanum","Nebula Fragments",0],["Stardust Dragon Staff","Stardust Fragments",0],
+["Meowmere","Moon Lord drop",0],["Last Prism","Moon Lord drop",0],["Lunar Flare","Moon Lord drop",0],["Lunar Portal Staff","Moon Lord drop",0]
+];
+const url=i=>(i[2]?W1:W2)+encodeURIComponent(i[0].replace(/ or [A-Z][a-z]+/,"").replace(/ /g,"_"));
+const how=t=>{const l=t.toLowerCase();return IT.filter(i=>l.includes(i[0].toLowerCase()))};
+const howHtml=t=>{const h=how(t);return h.length?`<ul class="how">${h.map(i=>`<li><a href="${url(i)}"><b>${i[0]}</b></a>: ${i[1]}</li>`).join("")}</ul>`:""};
+const NPC=[
+["Start","Guide, Merchant, Nurse, Demolitionist, Arms Dealer","Same as vanilla: carry money, a gun or an explosive; Nurse needs the Merchant and over 100 max health","Recipes, supplies, healing, guns"],
+["Start","Angler","Find him asleep at the Ocean","Calamity guarantees some rewards: High Test Fishing Line, Fisherman's Pocket Guide, Angler armor, Sextant"],
+["Pre-Hardmode","Sea King (Calamity)","Beat the Giant Clam in the Sunken Sea","Water-themed gear, Amidias' Blessing buff. Sells Truffle Worms in Hardmode and Bloodworms after The Old Duke"],
+["Pre-Hardmode","Shady Salesman (Calamity)","Beat the Horrible Hog (Blood Moon enemy after Eye of Cthulhu). Then sometimes appears at night","Items with both a bonus and a drawback"],
+["Pre-Hardmode","Dryad","Beat Eye of Cthulhu, your evil boss or Skeletron","Purification Powder, seeds"],
+["Pre-Hardmode","Goblin Tinkerer","Beat a Goblin Army, rescue him underground","Reforging. Calamity halves reforge costs"],
+["Pre-Hardmode","Tavernkeep","Beat your evil boss","Old One's Army"],
+["Pre-Hardmode","Witch Doctor","Beat Queen Bee","Imbuing Station, summoner gear"],
+["Pre-Hardmode","Clothier, Mechanic","Beat Skeletron; rescue the Mechanic in the Dungeon","Vanity; wiring"],
+["Pre-Hardmode","Bandit (Calamity)","Beat Skeletron and carry at least 1 platinum coin","Rogue weapons and gear; refunds part of reforge costs"],
+["Hardmode","Wizard, Truffle, Tax Collector, Pirate","Same as vanilla","Crystal Ball; Autohammer; money; cannons"],
+["Hardmode","Archmage (Calamity)","Beat Cryogen","Ice-themed weapons and gear"],
+["Hardmode","Steampunker","Beat any mechanical boss","Clentaminator to clean up the Astral Infection"],
+["Hardmode","Cyborg","Beat Plantera","Rockets"],
+["Endgame","Brimstone Witch (Calamity)","Beat Supreme Witch, Calamitas","Enchants weapons with powerful abilities that have drawbacks"]
+];
+const EV=[
+["Giant Clam","Sunken Sea, spawns naturally","Pre-Hardmode","Beating it moves the Sea King in. Tougher version in Hardmode"],
+["Great Sand Shark","Kill 10 Sand Sharks, or use a Sandstorm's Core in the Desert","Hardmode","Desert mini-boss"],
+["Acid Rain","Over the Sulphurous Sea; starts on its own","Gets harder after Aquatic Scourge and again after Polterghast","Cragmaw Mire after Aquatic Scourge; Mauler and Nuclear Terror after Polterghast"],
+["Horrible Hog","Blood Moon after Eye of Cthulhu, or Vile Powder on a Piggy","Pre-Hardmode","Money Trough, Bloody Tear; unlocks the Shady Salesman"],
+["Primordial Wyrm","The bottom of the Abyss","Endgame, optional","A hidden superboss, not part of normal progression"],
+["Boss Rush","Optional challenge mode","Endgame","Every boss back to back"]
+];
+const col={pre:"#3f9b3a",hm:"#d94fa8",post:"#6c4fd9"};
+let done=new Set(),filt="all",cls="melee";
+try{done=new Set(JSON.parse(localStorage.getItem("cg-done")||"[]"))}catch(e){}
+try{const c=localStorage.getItem("cg-cls");if(CL[c])cls=c}catch(e){}
+const save=()=>{try{localStorage.setItem("cg-done",JSON.stringify([...done]))}catch(e){}};
+const hid=b=>(filt==="cal"&&!b.cal)||(filt==="opt"&&!b.o);
+const card=b=>{const g=GR[cls][b.cp];return `<article class="boss${done.has(b.i)?" done":""}" data-i="${b.i}" ${hid(b)?"hidden":""}>
+<button class="chk" style="background:${col[b.s]}" aria-pressed="${done.has(b.i)}" aria-label="Mark ${b.n} beaten">${done.has(b.i)?"✓":b.i}</button>
+<div><div class="hd"><h3><a href="${(b.cal?W1:W2)+encodeURIComponent(b.n.replace(/ or .*/,"").replace(/ /g,"_"))}">${b.n}</a></h3>${b.cal?'<span class="tag c">Calamity</span>':'<span class="tag">Vanilla</span>'}${b.o?'<span class="tag o">Optional</span>':""}</div>
+<div class="facts"><div><b>How to summon</b>${b.sum}</div><div><b>Unlocks and NPCs</b>${b.un}</div><div class="wide"><b>Gear check (${CL[cls]}, ${CP[b.cp].toLowerCase()})</b>Armor: ${g[0]}. Weapons: ${g[1]}.${howHtml(g[0]+", "+g[1])}</div></div>
+<p class="tip">${b.tip}</p></div></article>`};
+const lists=()=>{for(const s of ["pre","hm","post"])document.getElementById("list-"+s).innerHTML=B.filter(b=>b.s===s).map(card).join("");
+document.getElementById("cnt").textContent=done.size;document.getElementById("tot").textContent=B.length;document.getElementById("fill").style.width=(done.size/B.length*100)+"%";draw()};
+const gear=()=>{document.getElementById("gear-body").innerHTML=GR[cls].map((r,k)=>`<tr><td data-l="Stage">${CP[k]}</td><td data-l="Armor">${r[0]}</td><td data-l="Weapons">${r[1]}</td></tr>`).join("");document.querySelectorAll(".cls button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===cls))};
+const items=()=>{const q=document.getElementById("q").value.trim().toLowerCase();const r=IT.filter(i=>!q||i[0].toLowerCase().includes(q)||i[1].toLowerCase().includes(q)).sort((a,b)=>a[0].localeCompare(b[0]));document.getElementById("item-body").innerHTML=r.length?r.map(i=>`<tr><td data-l="Item"><a href="${url(i)}">${i[0]}</a>${i[2]?' <span class="tag c">Calamity</span>':""}</td><td data-l="How to get it">${i[1]}</td></tr>`).join(""):`<tr><td colspan="2">No match. Try part of the name.</td></tr>`};
+document.addEventListener("click",e=>{const k=e.target.closest(".chk");if(!k)return;const i=+k.closest(".boss").dataset.i;done.has(i)?done.delete(i):done.add(i);save();window.TGSync&&TGSync.set(i,done.has(i));lists()});
+for(const [id,v] of [["f-all","all"],["f-cal","cal"],["f-opt","opt"]])document.getElementById(id).addEventListener("click",()=>{filt=v;for(const x of ["f-all","f-cal","f-opt"])document.getElementById(x).setAttribute("aria-pressed",x===id);lists()});
+document.querySelectorAll(".cls button").forEach(b=>b.addEventListener("click",()=>{cls=b.dataset.c;try{localStorage.setItem("cg-cls",cls)}catch(e){}gear();lists()}));
+document.getElementById("q").addEventListener("input",items);
+document.getElementById("npc-body").innerHTML=NPC.map(r=>`<tr>${r.map((c,j)=>`<td data-l="${["When","NPC","How they move in","Why you want them"][j]}">${c}</td>`).join("")}</tr>`).join("");
+document.getElementById("events-list").innerHTML=EV.map(e=>`<div class="ecard"><h3>${e[0]}</h3><p><b>Start:</b> ${e[1]}</p><p><b>When:</b> ${e[2]}</p><p>${e[3]}</p></div>`).join("");
+const s=document.getElementById("map");
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;const sf=H*.3;
+let g=`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1030"/><stop offset=".55" stop-color="#3a72c4"/><stop offset="1" stop-color="#8fd0f5"/></linearGradient><linearGradient id="hl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1210"/><stop offset="1" stop-color="#7a1d0c"/></linearGradient></defs><rect width="${W}" height="${sf}" fill="url(#sk)"/>`;
+let p=`M0 ${sf}`;for(let i=0;i<=40;i++)p+=` L${W*i/40} ${sf-6-6*Math.sin(i*1.3)-4*Math.cos(i*.7)}`;p+=` L${W} ${H} L0 ${H}Z`;
+g+=`<path d="${p}" fill="#6b4226"/><path d="${p}" fill="none" stroke="#3f9b3a" stroke-width="7"/><rect y="${H*.5}" width="${W}" height="${H*.3}" fill="#4a4d55"/><rect y="${H*.8}" width="${W}" height="${H*.2}" fill="url(#hl)"/>`;
+g+=`<rect x="0" y="${sf}" width="${W*.075}" height="${H*.5}" fill="#0a1a3a"/><ellipse cx="${W*.74}" cy="${H*.46}" rx="${W*.05}" ry="${H*.05}" fill="#2bb6b0"/><rect x="${W*.15}" y="${H*.8}" width="${W*.16}" height="${H*.2}" fill="#b0281a"/>`;
+for(let i=0;i<14;i++)g+=`<circle cx="${W*((i*53)%100)/100}" cy="${H*.95-((i*29)%6)}" r="${4+i%4}" fill="#ff6b1a"/>`;
+const zones=[[0,.075,"#7fa03a","Sulphurous Sea"],[.08,.2,"#4b5a8c","Dungeon"],[.21,.31,"#e8f1f7","Snow"],[.32,.42,"#f3c7e6","Hallow"],[.55,.63,"#7a5aa8","Evil"],[.63,.7,"#2a1f6a","Astral"],[.7,.78,"#e2c27a","Desert"],[.78,.93,"#2f7a2a","Jungle"],[.93,1,"#1f7fbf","Ocean"]];
+for(const z of zones)g+=`<rect x="${W*z[0]}" y="${sf-4}" width="${W*(z[1]-z[0])}" height="10" fill="${z[2]}"/>`;
+if(W>=640){for(const z of zones)g+=`<text x="${W*(z[0]+z[1])/2}" y="${sf+28}" text-anchor="middle">${z[3]}</text>`;
+g+=`<text x="${W*.08}" y="${H*.76}">Abyss</text><text x="${W*.74}" y="${H*.56}" text-anchor="middle">Sunken Sea</text><text x="${W*.32}" y="${H*.97}">Brimstone Crag</text><text x="${W*.88}" y="${H*.97}" text-anchor="middle">Underworld</text>`}
+const r=W<520?9:12;
+for(const b of B){if(hid(b))continue;const cx=W*b.x,cy=H*b.y,c=col[b.s],d=done.has(b.i);
+g+=`<g><title>${b.i}. ${b.n}</title><circle cx="${cx}" cy="${cy}" r="${r+3}" fill="rgba(0,0,0,.35)"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="${b.o?"#fff":c}" stroke="${c}" stroke-width="${b.o?4:2}" opacity="${d?.5:1}"/><text class="n" x="${cx}" y="${cy+4}" text-anchor="middle" style="fill:${b.o?c:"#fff"};font-size:${r<12?10:12}px">${d?"✓":b.i}</text></g>`}
+s.innerHTML=g};
+const ro=new ResizeObserver(draw);ro.observe(s);
+lists();gear();items();
+window.TGLocal=()=>[...done];
+addEventListener("tg-sync",e=>{done=new Set(e.detail.map(Number));save();lists()});
+const jn=()=>window.TGSync?TGSync.join(document.getElementById("wc").value):document.getElementById("ws").textContent="Sync isn't set up yet. See the README.";
+document.getElementById("wj").addEventListener("click",jn);
+document.getElementById("wc").addEventListener("keydown",e=>{if(e.key==="Enter")jn()});
+}
+</script>
+<script>window.TG_GUIDE="calamity"</script>
+<script src="config.js"></script>
+<script type="module" src="sync.js"></script>
+</body>
+</html>
