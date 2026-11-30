@@ -12,13 +12,14 @@ if (!cfg || !cfg.databaseURL) {
   say("Sync isn't set up yet (see the README). Progress is saved on this device only.");
 } else {
   const db = getDatabase(initializeApp(cfg));
-  let code = null, stop = null, first = true;
+  let code = null, stop = null, stopC = null, first = true;
   const clean = (c) => String(c || "").toLowerCase().trim().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "").slice(0, 32);
 
   const join = (raw) => {
     const c = clean(raw);
     if (c.length < 4) { say("Use at least 4 letters, numbers or dashes."); return; }
     if (stop) stop();
+    if (stopC) stopC();
     code = c; first = true;
     document.getElementById("wc").value = c;
     try { localStorage.setItem("tg-world", c); } catch (e) {}
@@ -35,6 +36,10 @@ if (!cfg || !cfg.databaseURL) {
       window.dispatchEvent(new CustomEvent("tg-sync", { detail: keys }));
       say(`Synced to world "${c}". Anyone with this code sees the same progress.`);
     }, (err) => say("Couldn't connect: " + err.message));
+    // Character gear: chars/<world>/<guide>/<character>/<item> = true
+    stopC = onValue(ref(db, `chars/${c}/${guide}`), (snap) => {
+      window.dispatchEvent(new CustomEvent("tg-chars", { detail: snap.val() || {} }));
+    }, (err) => say("Couldn't load characters: " + err.message + " (update the database rules from the README)"));
   };
 
   window.TGSync = {
@@ -43,6 +48,11 @@ if (!cfg || !cfg.databaseURL) {
       if (!code) return;
       const r = ref(db, `worlds/${code}/${guide}/${i}`);
       (on ? set(r, true) : remove(r)).catch((e) => say("Couldn't save: " + e.message));
+    },
+    own: (ch, item, on) => {
+      if (!code) return;
+      const r = ref(db, `chars/${code}/${guide}/${ch}/${item}`);
+      (on ? set(r, true) : remove(r)).catch((e) => say("Couldn't save gear: " + e.message));
     },
   };
 

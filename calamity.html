@@ -86,6 +86,23 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1p
 .wrow button{font:700 15px "Nunito Sans",sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:0;background:var(--grass);color:#fff;cursor:pointer}
 .world small{display:block;font-size:13px;color:#3a3a3a}
 .home{color:#0c1b2a;font-weight:800}
+.bgrid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;align-items:start}
+.bside{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.bside label{display:block;font-weight:800;font-size:14px;margin-top:10px}
+.bside input,.bside select{width:100%;font:16px "Nunito Sans",sans-serif;min-height:44px;padding:0 12px;border:2px solid var(--dirt);border-radius:12px;background:var(--card);color:var(--ink);margin-top:4px}
+.bside .cls{margin:8px 0 0}
+.rdy{margin-top:14px;font-size:15px}.rdy b{font:700 26px "Pixelify Sans",sans-serif}
+#party{list-style:none;padding:0;margin:6px 0 0;font-size:15px}#party li{padding:6px 0;border-top:1px solid var(--line)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15em),1fr));gap:10px}
+.slot{background:#24306e;color:#eef;border:3px solid #4b5bc4;border-radius:12px;padding:12px}
+.slot.ok{border-color:#59d36a}
+.sk{display:block;font:700 15px "Pixelify Sans",sans-serif;color:#b8c3ff;margin-bottom:6px}
+.slot .it{display:block;width:100%;text-align:left;font:700 15px "Nunito Sans",sans-serif;min-height:44px;padding:8px 10px;margin-top:6px;border-radius:10px;border:2px solid #6c7bdc;background:#2f3c88;color:#fff;cursor:pointer}
+.slot .it.on{background:#2f7a3a;border-color:#59d36a}
+.slot small{display:block;font-size:13px;color:#c9cff5;margin:4px 2px 0}
+.linkbtn{background:none;border:0;padding:8px 0;min-height:44px;font:700 14px "Nunito Sans",sans-serif;color:var(--ink);text-decoration:underline;cursor:pointer}
+.slot p{font-size:14px;margin:0;color:#dde}
+@media(max-width:760px){.bgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.top .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 10px}.stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute);font-weight:700}td:first-child{white-space:normal}}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
@@ -126,7 +143,34 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1p
 <div class="map" aria-label="World cross-section with each boss placed where you fight it"><svg id="map"></svg></div>
 <div class="legend"><span style="--c:var(--grass)">Pre-Hardmode</span><span style="--c:var(--hallow)">Hardmode</span><span style="--c:var(--lunar)">Post-Moon Lord</span><span>Numbers match the order below. Hollow rings are optional.</span></div>
 
-<nav><div class="scroll"><a href="#pre">Pre-Hardmode</a><a href="#hm">Hardmode</a><a href="#post">Post-Moon Lord</a><a href="#armor">Armor path</a><a href="#items">Item finder</a><a href="#npcs">NPCs</a><a href="#minis">Mini-bosses</a><a href="#tips">Tips</a></div></nav>
+<nav><div class="scroll"><a href="#build">Your character</a><a href="#pre">Pre-Hardmode</a><a href="#hm">Hardmode</a><a href="#post">Post-Moon Lord</a><a href="#armor">Armor path</a><a href="#items">Item finder</a><a href="#npcs">NPCs</a><a href="#minis">Mini-bosses</a><a href="#tips">Tips</a></div></nav>
+
+<section class="band" id="build"><div class="wrap">
+  <h2>Build your character</h2>
+  <p class="lead">Pick your next fight to see the gear to bring as equipment slots. Tap an item when you have it. If a slot lists several items, any one of them fills it. Characters sync through your world code, so your party can see who's ready.</p>
+  <div class="bgrid">
+    <div class="bside">
+      <label for="cn">Character name</label>
+      <input id="cn" type="text" placeholder="e.g. ben" autocomplete="off" spellcheck="false" maxlength="20">
+      <label>Class</label>
+      <div class="cls" role="group" aria-label="Character class">
+        <button data-c="melee" aria-pressed="true">Melee</button>
+        <button data-c="ranged" aria-pressed="false">Ranged</button>
+        <button data-c="magic" aria-pressed="false">Magic</button>
+        <button data-c="summon" aria-pressed="false">Summoner</button>
+        <button data-c="rogue" aria-pressed="false">Rogue</button>
+      </div>
+      <label for="bs">Next fight</label>
+      <select id="bs"></select>
+      <button id="bauto" class="linkbtn">Jump to my next unbeaten boss</button>
+      <div class="rdy"><b id="rd">0 of 0</b> slots ready</div>
+      <div class="bar"><i id="rdf"></i></div>
+      <h3 style="margin-top:12px">Party</h3>
+      <ul id="party"></ul>
+    </div>
+    <div id="slots" class="slots"></div>
+  </div>
+</div></section>
 
 <section class="band pre" id="pre"><div class="wrap">
   <h2>Pre-Hardmode: 11 bosses</h2>
@@ -241,6 +285,12 @@ rogue:[["Gold or Platinum armor","Throwing Knives, Shurikens"],["Victide armor",
 };
 const CL={melee:"Melee",ranged:"Ranged",magic:"Magic",summon:"Summoner",rogue:"Rogue"};
 const IT=[
+["Cobalt Shield","Gold Chests in the Dungeon",0],["Feral Claws","Jungle chests",0],["Hermes Boots","Underground chests",0],
+["Warrior Emblem","Wall of Flesh drop (one emblem per kill)",0],["Ranger Emblem","Wall of Flesh drop (one emblem per kill)",0],["Sorcerer Emblem","Wall of Flesh drop (one emblem per kill)",0],["Summoner Emblem","Wall of Flesh drop (one emblem per kill)",0],
+["Cross Necklace","Mimics in Hardmode",0],["Avenger Emblem","Any class emblem + 5 Souls each of Might, Sight and Fright",0],["Mechanical Glove","Power Glove + Avenger Emblem + Souls of Might, Sight and Fright",0],["Fire Gauntlet","Mechanical Glove + Magma Stone",0],["Berserker's Glove","Power Glove + Flesh Knuckles",0],
+["Magic Quiver","Skeletons in the Hardmode caverns",0],["Sniper Scope","Rifle Scope (Skeleton Snipers, Dungeon after Plantera) + Destroyer Emblem",0],["Destroyer Emblem","Golem drop",0],
+["Band of Starpower","Chance from breaking a Shadow Orb",0],["Mana Flower","Nature's Gift (Jungle) + Band of Starpower",0],["Celestial Cuffs","Magic Cuffs + Celestial Magnet",0],["Celestial Emblem","Celestial Magnet + Sorcerer Emblem",0],
+["Celestial Shell","Moon Charm, Neptune's Shell, Moon Stone and Sun Stone combined at a Tinkerer's Workshop",0],["Pygmy Necklace","Buy from the Witch Doctor",0],["Papyrus Scarab","Hercules Beetle + Necromantic Scroll",0],["Necromantic Scroll","Mothron drop (Solar Eclipse)",0],
 ["Gold or Platinum armor","Mine Gold or Platinum ore underground, smelt bars at a Furnace, craft at an Anvil",0],
 ["Fossil","Sturdy Fossils: smelt Desert Fossil blocks from the Underground Desert at a Furnace",0],
 ["Snow Ruffian armor","Early Calamity ranged armor. See the wiki for the recipe",1],
@@ -338,7 +388,7 @@ const card=b=>{const g=GR[cls][b.cp];return `<article class="boss${done.has(b.i)
 <div class="facts"><div><b>How to summon</b>${b.sum}</div><div><b>Unlocks and NPCs</b>${b.un}</div><div class="wide"><b>Gear check (${CL[cls]}, ${CP[b.cp].toLowerCase()})</b>Armor: ${g[0]}. Weapons: ${g[1]}.${howHtml(g[0]+", "+g[1])}</div></div>
 <p class="tip">${b.tip}</p></div></article>`};
 const lists=()=>{for(const s of ["pre","hm","post"])document.getElementById("list-"+s).innerHTML=B.filter(b=>b.s===s).map(card).join("");
-document.getElementById("cnt").textContent=done.size;document.getElementById("tot").textContent=B.length;document.getElementById("fill").style.width=(done.size/B.length*100)+"%";draw()};
+document.getElementById("cnt").textContent=done.size;document.getElementById("tot").textContent=B.length;document.getElementById("fill").style.width=(done.size/B.length*100)+"%";draw();window.TGbuild&&TGbuild()};
 const gear=()=>{document.getElementById("gear-body").innerHTML=GR[cls].map((r,k)=>`<tr><td data-l="Stage">${CP[k]}</td><td data-l="Armor">${r[0]}</td><td data-l="Weapons">${r[1]}</td></tr>`).join("");document.querySelectorAll(".cls button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===cls))};
 const items=()=>{const q=document.getElementById("q").value.trim().toLowerCase();const r=IT.filter(i=>!q||i[0].toLowerCase().includes(q)||i[1].toLowerCase().includes(q)).sort((a,b)=>a[0].localeCompare(b[0]));document.getElementById("item-body").innerHTML=r.length?r.map(i=>`<tr><td data-l="Item"><a href="${url(i)}">${i[0]}</a>${i[2]?' <span class="tag c">Calamity</span>':""}</td><td data-l="How to get it">${i[1]}</td></tr>`).join(""):`<tr><td colspan="2">No match. Try part of the name.</td></tr>`};
 document.addEventListener("click",e=>{const k=e.target.closest(".chk");if(!k)return;const i=+k.closest(".boss").dataset.i;done.has(i)?done.delete(i):done.add(i);save();window.TGSync&&TGSync.set(i,done.has(i));lists()});
@@ -363,6 +413,44 @@ for(const b of B){if(hid(b))continue;const cx=W*b.x,cy=H*b.y,c=col[b.s],d=done.h
 g+=`<g><title>${b.i}. ${b.n}</title><circle cx="${cx}" cy="${cy}" r="${r+3}" fill="rgba(0,0,0,.35)"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="${b.o?"#fff":c}" stroke="${c}" stroke-width="${b.o?4:2}" opacity="${d?.5:1}"/><text class="n" x="${cx}" y="${cy+4}" text-anchor="middle" style="fill:${b.o?c:"#fff"};font-size:${r<12?10:12}px">${d?"✓":b.i}</text></g>`}
 s.innerHTML=g};
 const ro=new ResizeObserver(draw);ro.observe(s);
+const CMAP=[0,0,0,1,1,2,3,3,3,4,4,4,4,4];
+const CACC={melee:["Cobalt Shield, Feral Claws, Hermes Boots","Warrior Emblem, Cross Necklace","Avenger Emblem, Mechanical Glove","Fire Gauntlet, Berserker's Glove","Celestial Shell, Fire Gauntlet, Destroyer Emblem"],
+ranged:["Hermes Boots, Cobalt Shield","Ranger Emblem, Magic Quiver","Avenger Emblem, Magic Quiver","Sniper Scope","Celestial Shell, Sniper Scope, Destroyer Emblem"],
+magic:["Band of Starpower, Mana Flower","Sorcerer Emblem, Celestial Cuffs","Avenger Emblem, Mana Flower","Celestial Emblem, Mana Flower","Celestial Shell, Celestial Emblem, Destroyer Emblem"],
+summon:["Pygmy Necklace, Hermes Boots","Summoner Emblem, Pygmy Necklace","Avenger Emblem, Pygmy Necklace","Papyrus Scarab, Necromantic Scroll","Papyrus Scarab, Celestial Shell"],
+rogue:["Hermes Boots, Cobalt Shield","Cross Necklace, Hermes Boots","Avenger Emblem, Cross Necklace","Destroyer Emblem, Avenger Emblem","Celestial Shell, Destroyer Emblem"]};
+const gearFor=b=>({g:GR[cls][b.cp].join(", "),acc:CACC[cls][CMAP[b.cp]]});
+const GUIDE="calamity";
+const ikey=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40);
+const ckey=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,20);
+let own={},me="";
+try{own=JSON.parse(localStorage.getItem("tg-own-"+GUIDE)||"{}")}catch(e){}
+try{me=localStorage.getItem("tg-char")||""}catch(e){}
+const who=()=>me||"me";
+const saveOwn=()=>{try{localStorage.setItem("tg-own-"+GUIDE,JSON.stringify(own))}catch(e){}};
+const slotsFor=b=>{const f=gearFor(b),out=[];
+const add=(t,kind)=>{const h=how(t);out.push({kind,t,alts:h.filter(x=>!h.some(y=>y!==x&&y[0].length>x[0].length&&y[0].toLowerCase().includes(x[0].toLowerCase())))})};
+f.g.replace(/\.$/,"").replace(/, then /g," or ").split(/, | \+ /).forEach(p=>{const [a,am]=p.split(" with ");add(a,/armor|robe/i.test(a)?"Armor":"Weapon");if(am)add(am,"Ammo")});
+f.acc.split(", ").forEach(p=>add(p,"Accessory"));
+const m=[];for(const k of ["Armor","Weapon","Ammo"]){const g=out.filter(x=>x.kind===k&&x.alts.length);if(g.length){const seen=new Set();m.push({kind:k,t:"",alts:g.flatMap(x=>x.alts).filter(a=>!seen.has(a[0])&&seen.add(a[0]))})}}
+return [...m,...out.filter(x=>!x.alts.length),...out.filter(x=>x.kind==="Accessory"&&x.alts.length)]};
+const has=(c,s)=>s.alts.some(a=>(own[c]||{})[ikey(a[0])]);
+const bsel=document.getElementById("bs");let auto=true;
+bsel.innerHTML=B.map(b=>`<option value="${b.i}">${b.i}. ${b.n}</option>`).join("");
+const build=()=>{if(auto){const nx=B.find(b=>!done.has(b.i));bsel.value=String((nx||B[B.length-1]).i)}
+const b=B.find(x=>String(x.i)===bsel.value),sl=slotsFor(b),real=sl.filter(s=>s.alts.length),mine=own[who()]||{};
+const r=real.filter(s=>has(who(),s)).length;
+document.getElementById("rd").textContent=`${r} of ${real.length}`;document.getElementById("rdf").style.width=(real.length?r/real.length*100:0)+"%";
+document.getElementById("slots").innerHTML=sl.map(s=>`<div class="slot${s.alts.length&&has(who(),s)?" ok":""}"><span class="sk">${s.kind}${s.alts.length>1?" (any one)":""}</span>${s.alts.length?s.alts.map(a=>{const k=ikey(a[0]),on=!!mine[k];return `<button class="it${on?" on":""}" data-k="${k}" aria-pressed="${on}">${on?"✓ ":""}${a[0]}</button><small>${a[1]}</small>`}).join(""):`<p>${s.t}</p>`}</div>`).join("");
+const names=[...new Set([who(),...Object.keys(own)])];
+document.getElementById("party").innerHTML=names.map(c=>`<li><b>${c==="me"?"You":c}</b>${c===who()&&c!=="me"?" (you)":""}: ${real.filter(s=>has(c,s)).length} of ${real.length} ready</li>`).join("")};
+window.TGbuild=build;
+bsel.addEventListener("change",()=>{auto=false;build()});
+document.getElementById("bauto").addEventListener("click",()=>{auto=true;build()});
+document.getElementById("slots").addEventListener("click",e=>{const t=e.target.closest(".it");if(!t)return;const k=t.dataset.k,c=who();own[c]=own[c]||{};own[c][k]?delete own[c][k]:own[c][k]=true;saveOwn();me&&window.TGSync&&TGSync.own&&TGSync.own(c,k,!!own[c][k]);build()});
+const cn=document.getElementById("cn");cn.value=me;
+cn.addEventListener("change",()=>{const old=who();me=ckey(cn.value);cn.value=me;if(me&&own[old]&&!own[me]){own[me]=own[old];if(old==="me")delete own.me}try{localStorage.setItem("tg-char",me)}catch(e){}if(me&&own[me]&&window.TGSync)Object.keys(own[me]).forEach(k=>TGSync.own(me,k,true));saveOwn();build()});
+addEventListener("tg-chars",e=>{const loc=own[who()];own=e.detail||{};if(loc&&Object.keys(loc).length&&(!me||!own[me])){own[who()]=loc;if(me&&window.TGSync)Object.keys(loc).forEach(k=>TGSync.own(me,k,true))}saveOwn();build()});
 lists();gear();items();
 window.TGLocal=()=>[...done];
 addEventListener("tg-sync",e=>{done=new Set(e.detail.map(Number));save();lists()});
