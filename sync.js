@@ -66,21 +66,33 @@ if (!cfg || !cfg.databaseURL) {
 }
 
 // AI readiness checks through Firebase AI Logic (Gemini Developer API).
-// Needs the full web app config (apiKey, appId) plus a Fraud Defense (reCAPTCHA Enterprise) or reCAPTCHA v3 site key for App Check.
+// Needs the full web app config (apiKey, appId). App Check is optional: it only
+// turns on when recaptchaSiteKey is set in config.js ("enterprise" or "v3").
 async function setupAI(app) {
-  if (!cfg.apiKey || !cfg.appId || !cfg.recaptchaSiteKey) return;
-  const { initializeAppCheck, ReCaptchaV3Provider, ReCaptchaEnterpriseProvider } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app-check.js`);
+  if (!cfg.apiKey || !cfg.appId) return;
+  if (cfg.recaptchaSiteKey) {
+    const { initializeAppCheck, ReCaptchaV3Provider, ReCaptchaEnterpriseProvider } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app-check.js`);
+    const provider = cfg.recaptchaType === "v3" ? new ReCaptchaV3Provider(cfg.recaptchaSiteKey) : new ReCaptchaEnterpriseProvider(cfg.recaptchaSiteKey);
+    initializeAppCheck(app, { provider, isTokenAutoRefreshEnabled: true });
+  }
   const { getAI, getGenerativeModel, GoogleAIBackend } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-ai.js`);
-  // "enterprise" = Fraud Defense (formerly reCAPTCHA Enterprise); "v3" = classic reCAPTCHA v3.
-  const provider = cfg.recaptchaType === "v3" ? new ReCaptchaV3Provider(cfg.recaptchaSiteKey) : new ReCaptchaEnterpriseProvider(cfg.recaptchaSiteKey);
-  initializeAppCheck(app, { provider, isTokenAutoRefreshEnabled: true });
   const ai = getAI(app, { backend: new GoogleAIBackend() });
-  const modelName = cfg.aiModel || "gemini-3.8-flash";
+  // Try the main model first; if it's overloaded or unavailable, fall back to the lighter one.
+  const models = [...new Set([cfg.aiModel || "gemini-3.8-flash", "gemini-3.5-flash-lite"])];
   window.TGAI = {
     ask: async (prompt, json) => {
-      const model = getGenerativeModel(ai, json ? { model: modelName, generationConfig: { responseMimeType: "application/json" } } : { model: modelName });
-      const res = await model.generateContent(prompt);
-      return res.response.text();
+      let lastErr;
+      for (const name of models) {
+        try {
+          const model = getGenerativeModel(ai, json ? { model: name, generationConfig: { responseMimeType: "application/json" } } : { model: name });
+          const res = await model.generateContent(prompt);
+          return res.response.text();
+        } catch (e) {
+          lastErr = e;
+          if (!/\b(500|503|429|404)\b|high demand|overloaded|unavailable|not found/i.test(String(e && e.message))) throw e;
+        }
+      }
+      throw lastErr;
     },
   };
 }
