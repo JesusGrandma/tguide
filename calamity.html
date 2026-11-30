@@ -102,6 +102,33 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1p
 .slot small{display:block;font-size:13px;color:#c9cff5;margin:4px 2px 0}
 .linkbtn{background:none;border:0;padding:8px 0;min-height:44px;font:700 14px "Nunito Sans",sans-serif;color:var(--ink);text-decoration:underline;cursor:pointer}
 .slot p{font-size:14px;margin:0;color:#dde}
+.bmain{display:grid;gap:14px}
+.loadhd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.loadout{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,14em),1fr));gap:8px}
+.lslot{background:#24306e;color:#eef;border:3px solid #4b5bc4;border-radius:12px;padding:10px 12px;display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
+.lslot b{display:block;font-size:15px}.lslot small{display:block;font-size:13px;color:#c9cff5}
+.lslot .x{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:#3c4aa8;color:#fff;font-size:18px;cursor:pointer}
+.lempty{border:3px dashed var(--line);border-radius:12px;padding:12px;color:var(--mute);font-size:15px}
+.picker,.aibox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.picker label,.aibox label{display:block;font-weight:800;font-size:14px}
+.prow{display:flex;gap:8px;margin-top:4px;flex-wrap:wrap}
+.prow input{flex:1 1 14em;font:16px "Nunito Sans",sans-serif;min-height:44px;padding:0 12px;border:2px solid var(--dirt);border-radius:12px;background:var(--card);color:var(--ink)}
+.prow select{font:16px "Nunito Sans",sans-serif;min-height:44px;padding:0 10px;border:2px solid var(--dirt);border-radius:12px;background:var(--card);color:var(--ink)}
+.iresults{display:grid;gap:6px;margin-top:8px;max-height:340px;overflow:auto}
+.ires{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;width:100%;font:15px "Nunito Sans",sans-serif;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer}
+.ires:hover{border-color:var(--dirt)}.ires small{color:var(--mute);font-size:13px;text-align:right}
+.aihd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.aibtn{font:800 15px "Nunito Sans",sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:0;background:var(--lunar);color:#fff;cursor:pointer}
+.aibtn:disabled{opacity:.6;cursor:wait}
+.verdict{margin-bottom:12px}
+.score{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.score b{font:700 44px "Pixelify Sans",sans-serif;line-height:1}
+.score .bar{flex:1 1 12em;margin:0}
+.verdict ul{margin:6px 0;padding-left:20px;font-size:15px}
+.verdict h4{margin:10px 0 0;font-size:15px}
+.up{background:none;border:0;padding:0;font:inherit;font-weight:800;color:inherit;text-decoration:underline;cursor:pointer}
+.answer{margin-top:10px;font-size:15px;white-space:pre-wrap}
+.muted{color:var(--mute);font-size:15px}
 @media(max-width:760px){.bgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.top .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 10px}.stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute);font-weight:700}td:first-child{white-space:normal}}
@@ -147,7 +174,7 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1p
 
 <section class="band" id="build"><div class="wrap">
   <h2>Build your character</h2>
-  <p class="lead">Pick your next fight to see the gear to bring as equipment slots. Tap an item when you have it. If a slot lists several items, any one of them fills it. Characters sync through your world code, so your party can see who's ready.</p>
+  <p class="lead">Add the gear your character actually has, from every item in the game. Then let the AI judge how ready you are for the next fight, or ask it anything about your build.</p>
   <div class="bgrid">
     <div class="bside">
       <label for="cn">Character name</label>
@@ -163,12 +190,25 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1p
       <label for="bs">Next fight</label>
       <select id="bs"></select>
       <button id="bauto" class="linkbtn">Jump to my next unbeaten boss</button>
-      <div class="rdy"><b id="rd">0 of 0</b> slots ready</div>
-      <div class="bar"><i id="rdf"></i></div>
       <h3 style="margin-top:12px">Party</h3>
       <ul id="party"></ul>
     </div>
-    <div id="slots" class="slots"></div>
+    <div class="bmain">
+      <div class="loadhd"><h3 id="lt">Your loadout</h3><span id="lcount"></span></div>
+      <div id="loadout" class="loadout"></div>
+      <div class="picker" id="picker">
+        <label for="isearch">Add an item</label>
+        <div class="prow"><input id="isearch" type="search" placeholder="Search 1,969 items, e.g. Night's Edge" autocomplete="off"><select id="itype" aria-label="Item type"><option value="">All</option><option value="weapon">Weapons</option><option value="armor">Armor</option><option value="accessory">Accessories</option><option value="wings">Wings</option></select></div>
+        <div id="iresults" class="iresults"></div>
+      </div>
+      <div class="aibox">
+        <div class="aihd"><h3>AI readiness check</h3><button id="judge" class="aibtn">Judge readiness</button></div>
+        <div id="verdict" class="verdict"><p class="muted">Add your gear, then press <b>Judge readiness</b> for a score and what to upgrade before this fight.</p></div>
+        <label for="ask">Ask about this build</label>
+        <div class="prow"><input id="ask" type="text" placeholder="e.g. What should I get before this boss?" autocomplete="off"><button id="askb" class="aibtn">Ask</button></div>
+        <div id="answer" class="answer"></div>
+      </div>
+    </div>
   </div>
 </div></section>
 
@@ -421,36 +461,102 @@ summon:["Pygmy Necklace, Hermes Boots","Summoner Emblem, Pygmy Necklace","Avenge
 rogue:["Hermes Boots, Cobalt Shield","Cross Necklace, Hermes Boots","Avenger Emblem, Cross Necklace","Destroyer Emblem, Avenger Emblem","Celestial Shell, Destroyer Emblem"]};
 const gearFor=b=>({g:GR[cls][b.cp].join(", "),acc:CACC[cls][CMAP[b.cp]]});
 const GUIDE="calamity";
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ikey=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40);
 const ckey=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,20);
-let own={},me="";
-try{own=JSON.parse(localStorage.getItem("tg-own-"+GUIDE)||"{}")}catch(e){}
+const RAR=["White","Blue","Green","Orange","Light Red","Pink","Light Purple","Lime","Yellow","Cyan","Red","Purple","Turquoise","Pure Green","Dark Blue","Violet","Hot Pink","Calamity Red","Dark Orange"];
+const TYPEN={weapon:"Weapon",armor:"Armor",accessory:"Accessory",wings:"Wings"};
+let ITEMS=[],IDX={};
+let own={},me="",view="";
+try{own=JSON.parse(localStorage.getItem("tg-own2-"+GUIDE)||"{}")}catch(e){}
 try{me=localStorage.getItem("tg-char")||""}catch(e){}
 const who=()=>me||"me";
-const saveOwn=()=>{try{localStorage.setItem("tg-own-"+GUIDE,JSON.stringify(own))}catch(e){}};
-const slotsFor=b=>{const f=gearFor(b),out=[];
-const add=(t,kind)=>{const h=how(t);out.push({kind,t,alts:h.filter(x=>!h.some(y=>y!==x&&y[0].length>x[0].length&&y[0].toLowerCase().includes(x[0].toLowerCase())))})};
-f.g.replace(/\.$/,"").replace(/, then /g," or ").split(/, | \+ /).forEach(p=>{const [a,am]=p.split(" with ");add(a,/armor|robe/i.test(a)?"Armor":"Weapon");if(am)add(am,"Ammo")});
-f.acc.split(", ").forEach(p=>add(p,"Accessory"));
-const m=[];for(const k of ["Armor","Weapon","Ammo"]){const g=out.filter(x=>x.kind===k&&x.alts.length);if(g.length){const seen=new Set();m.push({kind:k,t:"",alts:g.flatMap(x=>x.alts).filter(a=>!seen.has(a[0])&&seen.add(a[0]))})}}
-return [...m,...out.filter(x=>!x.alts.length),...out.filter(x=>x.kind==="Accessory"&&x.alts.length)]};
-const has=(c,s)=>s.alts.some(a=>(own[c]||{})[ikey(a[0])]);
+const cur=()=>view||who();
+const saveOwn=()=>{try{localStorage.setItem("tg-own2-"+GUIDE,JSON.stringify(own))}catch(e){}};
+const desc=i=>[TYPEN[i[1]],i[2]?CL[i[2]]||i[2]:"",i[3]?i[3]+" dmg":"",i[4]!=null&&i[4]>=0&&RAR[i[4]]?RAR[i[4]]:"",i[5]?"Calamity":""].filter(Boolean).join(" · ");
+const loadoutOf=c=>Object.keys(own[c]||{}).map(k=>IDX[k]).filter(Boolean);
 const bsel=document.getElementById("bs");let auto=true;
-bsel.innerHTML=B.map(b=>`<option value="${b.i}">${b.i}. ${b.n}</option>`).join("");
+bsel.innerHTML=B.map(b=>`<option value="${b.i}">${b.i}. ${esc(b.n)}</option>`).join("");
+const boss=()=>B.find(x=>String(x.i)===bsel.value)||B[0];
+const LIM={armor:1,weapon:6,accessory:7};
+const slotOf=i=>i[1]==="wings"?"accessory":i[1];
+const renderLoad=()=>{const c=cur(),L=loadoutOf(c),mine=c===who();
+document.getElementById("lt").textContent=mine?"Your loadout":`${c}'s loadout (view only)`;
+document.getElementById("picker").hidden=!mine;
+const n=t=>L.filter(i=>slotOf(i)===t).length;
+document.getElementById("lcount").textContent=`Armor ${n("armor")}/1 · Weapons ${n("weapon")}/6 · Accessories ${n("accessory")}/7`;
+const order={armor:0,weapon:1,accessory:2,wings:3};
+document.getElementById("loadout").innerHTML=L.length?L.sort((a,b)=>order[a[1]]-order[b[1]]).map(i=>`<div class="lslot"><div><b>${esc(i[0])}</b><small>${esc(desc(i))}</small></div>${mine?`<button class="x" data-k="${ikey(i[0])}" aria-label="Remove ${esc(i[0])}">×</button>`:""}</div>`).join(""):`<div class="lempty">${mine?"Nothing equipped yet. Search below to add your armor, weapons and accessories.":"This character hasn't added any gear yet."}</div>`};
+const renderParty=()=>{const names=[...new Set([who(),...Object.keys(own)])];
+document.getElementById("party").innerHTML=names.map(c=>`<li><button class="linkbtn pv" data-c="${esc(c)}" style="padding:0;min-height:32px">${esc(c==="me"?"You":c)}</button>${c===who()&&c!=="me"?" (you)":""}: ${loadoutOf(c).length} items${c===cur()?" · viewing":""}</li>`).join("")};
+const renderResults=()=>{const q=document.getElementById("isearch").value.trim().toLowerCase(),t=document.getElementById("itype").value,box=document.getElementById("iresults");
+if(!ITEMS.length){box.innerHTML=`<p class="muted">Loading items…</p>`;return}
+if(!q&&!t){box.innerHTML="";return}
+const mine=own[who()]||{};
+const r=ITEMS.filter(i=>(!t||i[1]===t)&&(!q||i[0].toLowerCase().includes(q))&&!mine[ikey(i[0])]).sort((a,b)=>(a[0].toLowerCase().startsWith(q)?0:1)-(b[0].toLowerCase().startsWith(q)?0:1)).slice(0,40);
+box.innerHTML=r.length?r.map(i=>`<button class="ires" data-k="${ikey(i[0])}"><span>${esc(i[0])}</span><small>${esc(desc(i))}</small></button>`).join(""):`<p class="muted">No items match.</p>`};
 const build=()=>{if(auto){const nx=B.find(b=>!done.has(b.i));bsel.value=String((nx||B[B.length-1]).i)}
-const b=B.find(x=>String(x.i)===bsel.value),sl=slotsFor(b),real=sl.filter(s=>s.alts.length),mine=own[who()]||{};
-const r=real.filter(s=>has(who(),s)).length;
-document.getElementById("rd").textContent=`${r} of ${real.length}`;document.getElementById("rdf").style.width=(real.length?r/real.length*100:0)+"%";
-document.getElementById("slots").innerHTML=sl.map(s=>`<div class="slot${s.alts.length&&has(who(),s)?" ok":""}"><span class="sk">${s.kind}${s.alts.length>1?" (any one)":""}</span>${s.alts.length?s.alts.map(a=>{const k=ikey(a[0]),on=!!mine[k];return `<button class="it${on?" on":""}" data-k="${k}" aria-pressed="${on}">${on?"✓ ":""}${a[0]}</button><small>${a[1]}</small>`}).join(""):`<p>${s.t}</p>`}</div>`).join("");
-const names=[...new Set([who(),...Object.keys(own)])];
-document.getElementById("party").innerHTML=names.map(c=>`<li><b>${c==="me"?"You":c}</b>${c===who()&&c!=="me"?" (you)":""}: ${real.filter(s=>has(c,s)).length} of ${real.length} ready</li>`).join("")};
+renderLoad();renderParty();renderResults();showJudge()};
 window.TGbuild=build;
+const setOwn=(k,on)=>{const c=who();own[c]=own[c]||{};if(on){const it=IDX[k],L=loadoutOf(c),s=slotOf(it);if(s==="armor")L.filter(i=>i[1]==="armor").forEach(i=>{const kk=ikey(i[0]);delete own[c][kk];me&&window.TGSync&&TGSync.own(c,kk,false)});else if(L.filter(i=>slotOf(i)===s).length>=LIM[s]){alertMsg(`You already have ${LIM[s]} ${s==="weapon"?"weapons":"accessories"}. Remove one first.`);return}own[c][k]=true}else delete own[c][k];saveOwn();me&&window.TGSync&&TGSync.own&&TGSync.own(c,k,on);build()};
+const alertMsg=t=>{document.getElementById("iresults").insertAdjacentHTML("afterbegin",`<p class="muted" style="color:#b0281a">${esc(t)}</p>`)};
+document.getElementById("iresults").addEventListener("click",e=>{const b=e.target.closest(".ires");if(b)setOwn(b.dataset.k,true)});
+document.getElementById("loadout").addEventListener("click",e=>{const b=e.target.closest(".x");if(b)setOwn(b.dataset.k,false)});
+document.getElementById("party").addEventListener("click",e=>{const b=e.target.closest(".pv");if(!b)return;view=b.dataset.c===who()?"":b.dataset.c;build()});
+document.getElementById("isearch").addEventListener("input",renderResults);
+document.getElementById("itype").addEventListener("change",renderResults);
 bsel.addEventListener("change",()=>{auto=false;build()});
 document.getElementById("bauto").addEventListener("click",()=>{auto=true;build()});
-document.getElementById("slots").addEventListener("click",e=>{const t=e.target.closest(".it");if(!t)return;const k=t.dataset.k,c=who();own[c]=own[c]||{};own[c][k]?delete own[c][k]:own[c][k]=true;saveOwn();me&&window.TGSync&&TGSync.own&&TGSync.own(c,k,!!own[c][k]);build()});
 const cn=document.getElementById("cn");cn.value=me;
-cn.addEventListener("change",()=>{const old=who();me=ckey(cn.value);cn.value=me;if(me&&own[old]&&!own[me]){own[me]=own[old];if(old==="me")delete own.me}try{localStorage.setItem("tg-char",me)}catch(e){}if(me&&own[me]&&window.TGSync)Object.keys(own[me]).forEach(k=>TGSync.own(me,k,true));saveOwn();build()});
+cn.addEventListener("change",()=>{const old=who();me=ckey(cn.value);cn.value=me;if(me&&own[old]&&!own[me]){own[me]=own[old];if(old==="me")delete own.me}try{localStorage.setItem("tg-char",me)}catch(e){}if(me&&own[me]&&window.TGSync)Object.keys(own[me]).forEach(k=>TGSync.own(me,k,true));view="";saveOwn();build()});
 addEventListener("tg-chars",e=>{const loc=own[who()];own=e.detail||{};if(loc&&Object.keys(loc).length&&(!me||!own[me])){own[who()]=loc;if(me&&window.TGSync)Object.keys(loc).forEach(k=>TGSync.own(me,k,true))}saveOwn();build()});
+Promise.all((GUIDE==="calamity"?["items-vanilla.json","items-calamity.json"]:["items-vanilla.json"]).map(u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.json()}))).then(a=>{ITEMS=a.flat();IDX={};ITEMS.forEach(i=>{const k=ikey(i[0]);if(!IDX[k])IDX[k]=i});build()}).catch(()=>{document.getElementById("iresults").innerHTML=`<p class="muted">Couldn't load the item list. It only loads when the site is hosted (for example on GitHub Pages), not when the file is opened directly.</p>`});
+/* AI */
+const ctx=()=>{const b=boss(),c=cur(),L=loadoutOf(c),beaten=B.filter(x=>done.has(x.i)).map(x=>x.n);
+let ref="";try{const g=gearFor(b);ref=g.g+(g.acc?"; accessories: "+g.acc:"")}catch(e){}
+return `Game: Terraria 1.4.5${GUIDE==="calamity"?" with the Calamity Mod 2.2 (tModLoader)":" (vanilla)"}. Difficulty: assume the player chose Classic or Expert unless they say otherwise.
+Character: ${c==="me"?"unnamed":c}. Class: ${CL[cls]}.
+Next boss: ${b.n} (#${b.i} in the progression order). Summon: ${b.sum}. Tip: ${b.tip}.
+Bosses already beaten: ${beaten.length?beaten.join(", "):"none"}.
+Equipped items (name | type | class | base damage | rarity tier):
+${L.length?L.map(i=>`- ${i[0]} | ${i[1]} | ${i[2]||"any"} | ${i[3]||"-"} | ${i[4]!=null&&i[4]>=0?(RAR[i[4]]||i[4]):"-"}${i[6]&&i[5]?" | "+i[6]:""}`).join("\n"):"- nothing equipped"}
+For reference only, a progression guide suggests around this point for ${CL[cls]}: ${ref||"n/a"}.`};
+const aiReady=()=>{if(window.TGAI)return true;document.getElementById("answer").textContent="The AI isn't set up yet. Follow step 4 in the README (Firebase AI Logic) to turn it on.";return false};
+const jkey=()=>`tg-judge-${GUIDE}-${cur()}-${boss().i}`;
+const lhash=()=>Object.keys(own[cur()]||{}).sort().join(",")+"|"+cls+"|"+[...done].sort().join(",");
+const JM={};
+const showJudge=()=>{let j=JM[jkey()]||null;if(!j)try{j=JSON.parse(localStorage.getItem(jkey())||"null")}catch(e){}
+const v=document.getElementById("verdict");if(!j){v.innerHTML=`<p class="muted">Add your gear, then press <b>Judge readiness</b> for a score and what to upgrade before ${esc(boss().n)}.</p>`;return}
+const s=Math.max(0,Math.min(100,+j.score||0)),col=s>=75?"var(--grass)":s>=45?"#e0a020":"#d23a2a";
+v.innerHTML=`<div class="score"><b>${s}</b><div><div><strong>${esc(j.verdict||"")}</strong> for ${esc(boss().n)}</div></div><div class="bar"><i style="width:${s}%;background:${col}"></i></div></div>
+${j.h!==lhash()?`<p class="muted">Your gear or progress changed since this check. Judge again for an up-to-date score.</p>`:""}
+<p>${esc(j.summary||"")}</p>
+${j.strengths&&j.strengths.length?`<h4>Strengths</h4><ul>${j.strengths.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+${j.gaps&&j.gaps.length?`<h4>Gaps</h4><ul>${j.gaps.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+${j.upgrades&&j.upgrades.length?`<h4>Upgrades to get first</h4><ul>${j.upgrades.map(u=>`<li><button class="up" data-q="${esc(u.item)}">${esc(u.item)}</button>: ${esc(u.why)}${u.how?` <span class="muted">How to get it: ${esc(u.how)}</span>`:""}</li>`).join("")}</ul>`:""}`};
+document.getElementById("verdict").addEventListener("click",e=>{const b=e.target.closest(".up");if(!b)return;const s=document.getElementById("isearch");s.value=b.dataset.q;document.getElementById("itype").value="";renderResults();s.scrollIntoView({behavior:"smooth",block:"center"})});
+const busy=(id,on,label)=>{const b=document.getElementById(id);b.disabled=on;b.textContent=on?"Thinking…":label};
+document.getElementById("judge").addEventListener("click",async()=>{if(!aiReady())return;busy("judge",true);
+const p=`You are an expert Terraria${GUIDE==="calamity"?" and Calamity Mod":""} coach. Judge how ready this character is for the next boss, based ONLY on the equipped items and the bosses already beaten.
+Weigh: armor tier and whether it matches the class; best weapon's damage and fit for this boss; mixing damage classes (bad); mobility (wings, boots, dash); defense and survivability accessories. An empty or near-empty loadout should score low.
+Upgrades must be items that can be obtained before this boss given what has been beaten. Use exact in-game item names. If unsure about a detail, leave it out rather than guess.
+Respond with JSON only, in this shape:
+{"score": 0-100 integer, "verdict": "Ready" | "Almost ready" | "Not ready", "summary": "2 short sentences", "strengths": ["up to 3"], "gaps": ["up to 3"], "upgrades": [{"item": "exact item name", "why": "one sentence", "how": "where or how to get it"}] (up to 4)}
+
+${ctx()}`;
+try{const t=await TGAI.ask(p,true);const j=JSON.parse(t.replace(/^```(json)?|```$/g,"").trim());j.h=lhash();JM[jkey()]=j;try{localStorage.setItem(jkey(),JSON.stringify(j))}catch(e){}showJudge()}
+catch(e){document.getElementById("verdict").innerHTML=`<p class="muted">The AI check failed: ${esc(e.message||e)}. Try again in a moment.</p>`}
+busy("judge",false,"Judge readiness")});
+const ask=async()=>{const q=document.getElementById("ask").value.trim();if(!q||!aiReady())return;busy("askb",true);const a=document.getElementById("answer");a.textContent="";
+const p=`You are an expert Terraria${GUIDE==="calamity"?" and Calamity Mod":""} coach helping a player with their build. Answer the question in plain text (no markdown), under 150 words. Name exact items and say where to get them. Only suggest things obtainable at this point in progression unless asked otherwise. If you're not sure of a detail, say so.
+
+${ctx()}
+
+Question: ${q}`;
+try{a.textContent=await TGAI.ask(p,false)}catch(e){a.textContent="The AI request failed: "+(e.message||e)}
+busy("askb",false,"Ask")};
+document.getElementById("askb").addEventListener("click",ask);
+document.getElementById("ask").addEventListener("keydown",e=>{if(e.key==="Enter")ask()});
 lists();gear();items();
 window.TGLocal=()=>[...done];
 addEventListener("tg-sync",e=>{done=new Set(e.detail.map(Number));save();lists()});

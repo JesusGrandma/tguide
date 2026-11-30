@@ -11,6 +11,21 @@
           }
         }
       }
+    },
+    "chars": {
+      "$world": {
+        ".read": "$world.matches(/^[a-z0-9-]{4,32}$/)",
+        ".write": "$world.matches(/^[a-z0-9-]{4,32}$/)",
+        "$guide": {
+          ".validate": "$guide === 'vanilla' || $guide === 'calamity'",
+          "$char": {
+            ".validate": "$char.matches(/^[a-z0-9-]{1,20}$/)",
+            "$item": {
+              ".validate": "$item.matches(/^[a-z0-9-]{1,40}$/) && newData.isBoolean()"
+            }
+          }
+        }
+      }
     }
   }
 }

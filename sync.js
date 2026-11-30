@@ -1,7 +1,8 @@
 // Shared progress through Firebase Realtime Database.
 // Progress lives at worlds/<world code>/<guide>/<boss number> = true
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getDatabase, ref, onValue, set, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+const V = "13.3.0";
+const { initializeApp } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
+const { getDatabase, ref, onValue, set, remove } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-database.js`);
 
 const cfg = window.FIREBASE_CONFIG;
 const guide = window.TG_GUIDE;
@@ -11,7 +12,10 @@ const say = (t) => { if (status) status.textContent = t; };
 if (!cfg || !cfg.databaseURL) {
   say("Sync isn't set up yet (see the README). Progress is saved on this device only.");
 } else {
-  const db = getDatabase(initializeApp(cfg));
+  const appCfg = Object.fromEntries(Object.entries(cfg).filter(([k, v]) => v && !["recaptchaSiteKey", "recaptchaType", "aiModel"].includes(k)));
+  const app = initializeApp(appCfg);
+  const db = getDatabase(app);
+  setupAI(app).catch((e) => console.warn("AI setup failed:", e));
   let code = null, stop = null, stopC = null, first = true;
   const clean = (c) => String(c || "").toLowerCase().trim().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "").slice(0, 32);
 
@@ -59,4 +63,24 @@ if (!cfg || !cfg.databaseURL) {
   let saved = null;
   try { saved = localStorage.getItem("tg-world"); } catch (e) {}
   if (saved) join(saved);
+}
+
+// AI readiness checks through Firebase AI Logic (Gemini Developer API).
+// Needs the full web app config (apiKey, appId) plus a Fraud Defense (reCAPTCHA Enterprise) or reCAPTCHA v3 site key for App Check.
+async function setupAI(app) {
+  if (!cfg.apiKey || !cfg.appId || !cfg.recaptchaSiteKey) return;
+  const { initializeAppCheck, ReCaptchaV3Provider, ReCaptchaEnterpriseProvider } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app-check.js`);
+  const { getAI, getGenerativeModel, GoogleAIBackend } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-ai.js`);
+  // "enterprise" = Fraud Defense (formerly reCAPTCHA Enterprise); "v3" = classic reCAPTCHA v3.
+  const provider = cfg.recaptchaType === "v3" ? new ReCaptchaV3Provider(cfg.recaptchaSiteKey) : new ReCaptchaEnterpriseProvider(cfg.recaptchaSiteKey);
+  initializeAppCheck(app, { provider, isTokenAutoRefreshEnabled: true });
+  const ai = getAI(app, { backend: new GoogleAIBackend() });
+  const modelName = cfg.aiModel || "gemini-3.8-flash";
+  window.TGAI = {
+    ask: async (prompt, json) => {
+      const model = getGenerativeModel(ai, json ? { model: modelName, generationConfig: { responseMimeType: "application/json" } } : { model: modelName });
+      const res = await model.generateContent(prompt);
+      return res.response.text();
+    },
+  };
 }
