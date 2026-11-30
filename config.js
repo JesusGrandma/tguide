@@ -7,5 +7,9 @@ window.FIREBASE_CONFIG = {
   projectId: "terraria-tracker-9e8bd",
   storageBucket: "terraria-tracker-9e8bd.firebasestorage.app",
   messagingSenderId: "897885626569",
-  appId: "1:897885626569:web:b933b64bfe08e48e29ad18"
+  appId: "1:897885626569:web:b933b64bfe08e48e29ad18",
+
+  // App Check (Fraud Defense / reCAPTCHA Enterprise) site key. Not secret.
+  recaptchaSiteKey: "6LcAXTkuAAAAAEQEPVZnZi3JskY9LzN2ioRgY9QD",
+  recaptchaType: "enterprise"
 };
