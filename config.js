@@ -10,6 +10,6 @@ window.FIREBASE_CONFIG = {
   appId: "1:897885626569:web:b933b64bfe08e48e29ad18",
 
   // App Check (Fraud Defense / reCAPTCHA Enterprise) site key. Not secret.
-  recaptchaSiteKey: "6LfmkTguAAAAAAQaqRZtmaGYfOuCitwMTv06cuxa",
+  recaptchaSiteKey: "6LfmkTguAAAAACxXL4AkmAd6p9VUb0fgKGPzJa-d",
   recaptchaType: "enterprise"
 };
